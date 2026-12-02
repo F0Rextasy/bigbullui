@@ -35,15 +35,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://ui.bigbullapp.com",
     siteName: "bigbullui",
-    title: "bigbullui: Animated React components you own",
+    title: "bigbullui: Tactile React 19 components with zero dependencies",
     description:
-      "An open-source library of 660 animated, accessible, fully typed React 19 components with Tailwind CSS 4 tokens.",
+      "Open-source library of 634 zero-dependency React 19 components, 75 page blocks, and 1,099 custom icons for Tailwind CSS v4.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "bigbullui: Animated React components you own",
+    title: "bigbullui: Tactile React 19 components with zero dependencies",
     description:
-      "An open-source library of 660 animated, accessible, fully typed React 19 components with Tailwind CSS 4 tokens.",
+      "Open-source library of 634 zero-dependency React 19 components, 75 page blocks, and 1,099 custom icons for Tailwind CSS v4.",
     creator: "@F0Rextasy",
   },
   icons: {
@@ -68,7 +68,7 @@ const jsonLd = {
       "url": "https://ui.bigbullapp.com",
       "name": "bigbullui",
       "description":
-        "An open-source library of 660 animated, accessible, fully typed React 19 components with Tailwind CSS 4 tokens.",
+        "Open-source library of 634 zero-dependency React 19 components, 75 page blocks, and 1,099 custom icons for Tailwind CSS v4.",
       "publisher": {
         "@type": "Person",
         "name": "F0Rextasy",

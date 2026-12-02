@@ -353,9 +353,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
   "match-ticker": [
     { name: "matches", type: "MatchTickerEntry[]", description: "" },
   ],
-  "medal-display": [
-    { name: "medals", type: "MedalDisplayEntry[]", description: "" },
-  ],
   "media-embed": [
     { name: "src", type: "string", description: "" },
     { name: "title", type: "string", description: "" },
@@ -410,13 +407,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "tabs", type: "{ id: string; label: string; param?: string }[]", description: "" },
     { name: "activeId", type: "string", description: "" },
     { name: "onNavigate", type: "(id: string) => void", description: "" },
-  ],
-  "pagination-v2": [
-    { name: "totalPages", type: "number", description: "" },
-    { name: "page", type: "number", description: "" },
-    { name: "defaultPage", type: "number", description: "" },
-    { name: "onPageChange", type: "(page: number) => void", description: "" },
-    { name: "infiniteHint", type: "boolean", description: "Show infinite scroll trigger hint" },
   ],
   "password-input": [
     { name: "onVisibilityChange", type: "(visible: boolean) => void", description: "" },
@@ -588,12 +578,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "defaultValue", type: "string", description: "" },
     { name: "onValueChange", type: "(id: string) => void", description: "" },
   ],
-  "sidebar-v2": [
-    { name: "items", type: "SidebarV2Item[]", description: "" },
-    { name: "activeId", type: "string", description: "" },
-    { name: "onNavigate", type: "(id: string) => void", description: "" },
-    { name: "title", type: "string", description: "" },
-  ],
   "snippet-card": [
     { name: "code", type: "string", description: "" },
     { name: "language", type: "string", description: "" },
@@ -612,11 +596,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "tiles", type: "{ label: string; value: string | number; delta?: { value: string; up: boolean }; spark?: number[] }[]", description: "" },
     { name: "tableTitle", type: "string", description: "" },
     { name: "tableRows", type: "{ label: string; value: string }[]", description: "" },
-  ],
-  "stepper-v2": [
-    { name: "steps", type: "WizardStep[]", description: "" },
-    { name: "current", type: "number", description: "" },
-    { name: "vertical", type: "boolean", description: "Vertical layout" },
   ],
   "sticky-footer": [
     { name: "left", type: "React.ReactNode", description: "" },
@@ -687,9 +666,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
   ],
   "tree-table": [
     { name: "nodes", type: "TreeNode[]", description: "" },
-  ],
-  "trophy-shelf": [
-    { name: "trophies", type: "{ id: string; label: string; year: string; earned?: boolean }[]", description: "" },
   ],
   "two-column-list": [
     { name: "items", type: "{ id: string; label: string; value?: string }[]", description: "" },
@@ -1046,12 +1022,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "monthLabel?", type: "string", description: "" },
     { name: "onSelect?", type: "(day: number) => void", description: "" },
   ],
-  "boss-bar": [
-    { name: "name", type: "string", description: "" },
-    { name: "value", type: "number", description: "" },
-    { name: "max?", type: "number", description: "" },
-    { name: "phases?", type: "number", description: "" },
-  ],
   "bottom-sheet": [
     { name: "open?", type: "boolean", description: "" },
     { name: "onOpenChange?", type: "(open: boolean) => void", description: "" },
@@ -1224,21 +1194,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "onComplete?", type: "() => void", description: "" },
     { name: "onProgress?", type: "(hits: number, total: number) => void", description: "" },
   ],
-  "combo-counter": [
-    { name: "count?", type: "number", description: "" },
-    { name: "best?", type: "number", description: "" },
-  ],
-  "combobox-v2": [
-    { name: "options?", type: "ComboboxV2Option[]", description: "" },
-    { name: "loadOptions?", type: "(query: string, page: number) => Promise<{ options: ComboboxV2Option[]", description: "" },
-    { name: "hasMore", type: "boolean }>", description: "" },
-    { name: "value?", type: "string", description: "" },
-    { name: "defaultValue?", type: "string", description: "" },
-    { name: "onSelectionChange?", type: "(value: string) => void", description: "" },
-    { name: "placeholder?", type: "string", description: "" },
-    { name: "searchable?", type: "boolean", description: "" },
-    { name: "debounceMs?", type: "number", description: "" },
-  ],
   "combobox": [
     { name: "options", type: "ComboboxOption[]", description: "" },
     { name: "value?", type: "string", description: "" },
@@ -1315,10 +1270,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
   "countdown-start": [
     { name: "from?", type: "number", description: "" },
     { name: "onGo?", type: "() => void", description: "" },
-  ],
-  "countdown-v2": [
-    { name: "targetDate?", type: "Date", description: "" },
-    { name: "label?", type: "string", description: "" },
   ],
   "countdown": [
     { name: "targetDate", type: "Date | string", description: "" },
@@ -1400,10 +1351,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "claimed?", type: "number", description: "" },
     { name: "total?", type: "number", description: "" },
     { name: "onClaim?", type: "(day: number) => void", description: "" },
-  ],
-  "damage-vignette": [
-    { name: "hitKey", type: "number", description: "" },
-    { name: "intensity?", type: "number", description: "" },
   ],
   "date-picker": [
     { name: "value?", type: "Date", description: "" },
@@ -1671,10 +1618,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
   "filters-drawer": [
     { name: "onApply?", type: "(filters: string[]) => void", description: "" },
   ],
-  "fireworks": [
-    { name: "active?", type: "boolean", description: "" },
-    { name: "bursts?", type: "number", description: "" },
-  ],
   "flight-timeline-card": [
     { name: "from?", type: "FlightLeg", description: "" },
     { name: "to?", type: "FlightLeg", description: "" },
@@ -1710,11 +1653,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
   "funnel-chart": [
     { name: "stages", type: "FunnelChartStage[]", description: "" },
     { name: "height?", type: "number", description: "" },
-  ],
-  "gacha-pull": [
-    { name: "result?", type: "string", description: "" },
-    { name: "rarity?", type: "string", description: "" },
-    { name: "onPull?", type: "() => void", description: "" },
   ],
   "gallery-lightbox": [
     { name: "items?", type: "string[]", description: "" },
@@ -1993,16 +1931,8 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
   "logo-marquee": [
     { name: "logos?", type: "string[]", description: "" },
   ],
-  "loot-box": [
-    { name: "locked?", type: "boolean", description: "" },
-    { name: "onOpen?", type: "() => void", description: "" },
-  ],
   "lorem-typer": [
     { name: "paragraphs?", type: "number", description: "" },
-  ],
-  "low-hp-pulse": [
-    { name: "active?", type: "boolean", description: "" },
-    { name: "intensity?", type: "number", description: "" },
   ],
   "luggage-tag": [
     { name: "tagNumber", type: "string", description: "" },
@@ -2017,11 +1947,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
   ],
   "maintenance-page": [
     { name: "eta?", type: "string", description: "" },
-  ],
-  "mana-bar": [
-    { name: "value", type: "number", description: "" },
-    { name: "max?", type: "number", description: "" },
-    { name: "label?", type: "string", description: "" },
   ],
   "marquee-bulbs": [
     { name: "text", type: "string", description: "" },
@@ -2112,11 +2037,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "brand?", type: "string", description: "" },
     { name: "items?", type: "NavItem[]", description: "" },
     { name: "action?", type: "React.ReactNode", description: "" },
-    { name: "className?", type: "string", description: "" },
-  ],
-  "neon-sign": [
-    { name: "text", type: "string", description: "" },
-    { name: "color?", type: "\"accent\" | \"destructive\" | \"foreground\"", description: "" },
     { name: "className?", type: "string", description: "" },
   ],
   "newsletter-box": [
@@ -2436,16 +2356,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "showControls?", type: "boolean", description: "Whether to display scanner controls" },
     { name: "className?", type: "string", description: "Additional container classes" },
   ],
-  "quest-list": [
-    { name: "quests?", type: "Quest[]", description: "" },
-    { name: "onTrack?", type: "(id: string) => void", description: "" },
-  ],
-  "quest-tracker": [
-    { name: "title?", type: "string", description: "" },
-    { name: "hint?", type: "string", description: "" },
-    { name: "progress?", type: "number", description: "" },
-    { name: "goal?", type: "number", description: "" },
-  ],
   "queue-ticket": [
     { name: "number", type: "number", description: "" },
     { name: "queueLength?", type: "number", description: "" },
@@ -2606,13 +2516,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "placeholder?", type: "string", description: "" },
     { name: "maxVisible?", type: "number", description: "" },
   ],
-  "seasonal-pumpkin": [
-    { name: "title?", type: "string", description: "" },
-  ],
-  "seasonal-snow": [
-    { name: "title?", type: "string", description: "" },
-    { name: "flakes?", type: "number", description: "" },
-  ],
   "seat-map": [
     { name: "venueName?", type: "string", description: "" },
     { name: "eventName?", type: "string", description: "" },
@@ -2652,14 +2555,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "gateCode?", type: "string", description: "" },
     { name: "showLeverGraphic?", type: "boolean", description: "" },
     { name: "className?", type: "string", description: "" },
-  ],
-  "select-v2": [
-    { name: "groups", type: "SelectV2Group[]", description: "" },
-    { name: "value?", type: "string", description: "" },
-    { name: "defaultValue?", type: "string", description: "" },
-    { name: "onValueChange?", type: "(value: string) => void", description: "" },
-    { name: "placeholder?", type: "string", description: "" },
-    { name: "label?", type: "string", description: "" },
   ],
   "select": [
     { name: "options", type: "SelectOption[]", description: "" },
@@ -2757,9 +2652,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "defaultValue?", type: "string", description: "" },
     { name: "onValueChange?", type: "(value: string) => void", description: "" },
     { name: "className?", type: "string", description: "" },
-  ],
-  "skeleton-v2": [
-    { name: "shimmer?", type: "boolean", description: "Shimmer sweep animation effect (default enabled)" },
   ],
   "skeleton": [
     { name: "className?", type: "string", description: "" },
@@ -2942,9 +2834,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "left?", type: "React.ReactNode", description: "" },
     { name: "right?", type: "React.ReactNode", description: "" },
   ],
-  "stopwatch-v2": [
-    { name: "label?", type: "string", description: "" },
-  ],
   "stopwatch": [
     { name: "autoStart?", type: "boolean", description: "" },
     { name: "onLap?", type: "(lap: LapRecord) => void", description: "" },
@@ -2982,11 +2871,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
   "swipe-actions": [
     { name: "actions?", type: "SwipeAction[]", description: "" },
     { name: "children?", type: "React.ReactNode", description: "" },
-  ],
-  "tabbar-v2": [
-    { name: "items?", type: "TabbarV2Item[]", description: "" },
-    { name: "value?", type: "string", description: "" },
-    { name: "onValueChange?", type: "(id: string) => void", description: "" },
   ],
   "tabbar": [
     { name: "items", type: "{ id: string", description: "" },
@@ -3370,11 +3254,6 @@ export const wavePropsDocs3: Record<string, { name: string; type: string; descri
     { name: "text", type: "string", description: "" },
     { name: "variant?", type: "\"general\" | \"vip\" | \"media\"", description: "" },
   ],
-  "xp-bar": [
-    { name: "value", type: "number", description: "" },
-    { name: "max?", type: "number", description: "" },
-    { name: "level?", type: "number", description: "" },
-  ],
   "year-picker": [
     { name: "value?", type: "number", description: "" },
     { name: "defaultValue?", type: "number", description: "" },
@@ -3543,12 +3422,10 @@ const usage: Record<string, string> = {
   "bottom-sheet": `import { BottomSheet } from "@/components/ui/bottom-sheet";\n\n<BottomSheet />`,
   "swipe-actions": `import { SwipeActions } from "@/components/ui/swipe-actions";\n\n<SwipeActions />`,
   "pull-refresh": `import { PullRefresh } from "@/components/ui/pull-refresh";\n\n<PullRefresh />`,
-  "tabbar-v2": `import { TabbarV2 } from "@/components/ui/tabbar-v2";\n\n<TabbarV2 />`,
   "onboarding-pager": `import { OnboardingPager } from "@/components/ui/onboarding-pager";\n\n<OnboardingPager />`,
   "action-sheet": `import { ActionSheet } from "@/components/ui/action-sheet";\n\n<ActionSheet />`,
   "shift-planner": `import { ShiftPlanner } from "@/components/ui/shift-planner";\n\n<ShiftPlanner />`,
   "booking-calendar": `import { BookingCalendar } from "@/components/ui/booking-calendar";\n\n<BookingCalendar />`,
-  "countdown-v2": `import { CountdownV2 } from "@/components/ui/countdown-v2";\n\n<CountdownV2 />`,
   "timeline-gantt": `import { TimelineGantt } from "@/components/ui/timeline-gantt";\n\n<TimelineGantt />`,
   "recurrence-picker": `import { RecurrencePicker } from "@/components/ui/recurrence-picker";\n\n<RecurrencePicker />`,
   "pivot-lite": `import { PivotLite } from "@/components/ui/pivot-lite";\n\n<PivotLite />`,
@@ -3560,10 +3437,8 @@ const usage: Record<string, string> = {
   "docs-prop-playground": `import { DocsPropPlayground } from "@/components/ui/docs-prop-playground";\n\n<DocsPropPlayground />`,
   "docs-stackblitz-button": `import { DocsStackblitzButton } from "@/components/ui/docs-stackblitz-button";\n\n<DocsStackblitzButton />`,
   "ticket-deck-dnd": `import { TicketDeckDnd } from "@/components/ui/ticket-deck-dnd";\n\n<TicketDeckDnd />`,
-  "low-hp-pulse": `import { LowHpPulse } from "@/components/ui/low-hp-pulse";\n\n<LowHpPulse />`,
   "respawn-timer": `import { RespawnTimer } from "@/components/ui/respawn-timer";\n\n<RespawnTimer />`,
   "score-popup": `import { ScorePopup } from "@/components/ui/score-popup";\n\n<ScorePopup value={250} label="BONUS" tone="accent" />`,
-  "combo-counter": `import { ComboCounter } from "@/components/ui/combo-counter";\n\n<ComboCounter />`,
   "kill-feed": `import { KillFeed } from "@/components/ui/kill-feed";\n\n<KillFeed />`,
   "countdown-start": `import { CountdownStart } from "@/components/ui/countdown-start";\n\n<CountdownStart />`,
   "achievement-toast": `import { AchievementToast } from "@/components/ui/achievement-toast";\n\n<AchievementToast />`,
@@ -3571,12 +3446,8 @@ const usage: Record<string, string> = {
   "tournament-bracket": `import { TournamentBracket } from "@/components/ui/tournament-bracket";\n\n<TournamentBracket />`,
   "inventory-grid": `import { InventoryGrid } from "@/components/ui/inventory-grid";\n\n<InventoryGrid />`,
   "item-slot": `import { ItemSlot } from "@/components/ui/item-slot";\n\n<ItemSlot />`,
-  "loot-box": `import { LootBox } from "@/components/ui/loot-box";\n\n<LootBox />`,
-  "gacha-pull": `import { GachaPull } from "@/components/ui/gacha-pull";\n\n<GachaPull />`,
   "daily-rewards": `import { DailyRewards } from "@/components/ui/daily-rewards";\n\n<DailyRewards />`,
   "shop-grid": `import { ShopGrid } from "@/components/ui/shop-grid";\n\n<ShopGrid />`,
-  "quest-list": `import { QuestList } from "@/components/ui/quest-list";\n\n<QuestList />`,
-  "quest-tracker": `import { QuestTracker } from "@/components/ui/quest-tracker";\n\n<QuestTracker />`,
   "dialogue-box": `import { DialogueBox } from "@/components/ui/dialogue-box";\n\n<DialogueBox />`,
   "tutorial-highlight": `import { TutorialHighlight } from "@/components/ui/tutorial-highlight";\n\n<TutorialHighlight />`,
   "matchmaking-lobby": `import { MatchmakingLobby } from "@/components/ui/matchmaking-lobby";\n\n<MatchmakingLobby />`,
@@ -3632,8 +3503,6 @@ const usage: Record<string, string> = {
   "split-view": `import { SplitView } from "@/components/ui/split-view";\n\n<SplitView />`,
   "story-ring": `import { StoryRing } from "@/components/ui/story-ring";\n\n<StoryRing />`,
   "poll-results": `import { PollResults } from "@/components/ui/poll-results";\n\n<PollResults />`,
-  "seasonal-snow": `import { SeasonalSnow } from "@/components/ui/seasonal-snow";\n\n<SeasonalSnow />`,
-  "seasonal-pumpkin": `import { SeasonalPumpkin } from "@/components/ui/seasonal-pumpkin";\n\n<SeasonalPumpkin />`,
   "empty-search": `import { EmptySearch } from "@/components/ui/empty-search";\n\n<EmptySearch />`,
   "empty-offline": `import { EmptyOffline } from "@/components/ui/empty-offline";\n\n<EmptyOffline />`,
   "error-500": `import { Error500 } from "@/components/ui/error-500";\n\n<Error500 />`,
@@ -4359,7 +4228,6 @@ const propsDocs: Record<string, { name: string; type: string; description: strin
 
 // Wave expansion usage entries
 const waveUsage: Record<string, string> = {
-  "skeleton-v2": "import { SkeletonV2, SkeletonText, SkeletonCard } from \"@/components/ui/skeleton-v2\";\n\n<SkeletonV2 className=\"h-4 w-48\" />\n<SkeletonText lines={3} />\n<SkeletonCard className=\"w-72\" />",
   "alert-dialog": "import { AlertDialog } from \"@/components/ui/alert-dialog\";\n\n<AlertDialog open={open} onOpenChange={setOpen} title=\"Delete item\" description=\"This cannot be undone.\" destructive confirmLabel=\"Delete\" onConfirm={doDelete} />",
   "carousel": "import { Carousel } from \"@/components/ui/carousel\";\n\n<Carousel items={slides} autoplay interval={5000} />",
   "label": "import { Label } from \"@/components/ui/label\";\n\n<Label htmlFor=\"email\" required>Email</Label>",
@@ -4376,7 +4244,6 @@ const waveUsage: Record<string, string> = {
   "loading-button": "import { LoadingButton } from \"@/components/ui/loading-button\";\n\n<LoadingButton loading={saving} loadingText=\"Saving...\" success={done}>Save</LoadingButton>",
   "checkbox-group": "import { CheckboxGroup } from \"@/components/ui/checkbox-group\";\n\n<CheckboxGroup options={options} value={value} onValueChange={setValue} />",
   "listbox": "import { Listbox } from \"@/components/ui/listbox\";\n\n<Listbox items={items} multiple selected={selected} onSelectionChange={setSelected} />",
-  "dropdown-menu-v2": "import { DropdownMenuV2 } from \"@/components/ui/dropdown-menu-v2\";\n\n<DropdownMenuV2 items={[{ id: \"new\", label: \"New\", shortcut: \"⌘N\" }, { id: \"danger\", label: \"Delete\", danger: true }]} />",
   "heading": "import { Heading } from \"@/components/ui/heading\";\n\n<Heading level={2} eyebrow=\"Section 01\">Ticket sales open</Heading>",
   "text": "import { Text } from \"@/components/ui/text\";\n\n<Text variant=\"lead\">Front-row seats, printed on demand.</Text>",
   "list": "import { List, ListItem } from \"@/components/ui/list\";\n\n<List variant=\"numbered\">\n  <ListItem id=\"1\" title=\"Doors\">Gates open at 19:00.</ListItem>\n</List>",
@@ -4485,13 +4352,11 @@ const waveUsage: Record<string, string> = {
   "cassette-tape": "import { CassetteTape } from \"@/components/ui/cassette-tape\";\n\n<CassetteTape title=\"RETRO VIBES\" playing={playing} onToggle={() => setPlaying(p => !p)} />",
   "vinyl-record": "import { VinylRecord } from \"@/components/ui/vinyl-record\";\n\n<VinylRecord label=\"SIDE A\" playing={playing} onToggle={() => setPlaying(p => !p)} />",
   "flip-clock": "import { FlipClock } from \"@/components/ui/flip-clock\";\n\n<FlipClock time=\"14:30\" />",
-  "neon-sign": "import { NeonSign } from \"@/components/ui/neon-sign\";\n\n<NeonSign text=\"OPEN 24/7\" color=\"accent\" />",
   "marquee-bulbs": "import { MarqueeBulbs } from \"@/components/ui/marquee-bulbs\";\n\n<MarqueeBulbs text=\"BIGBULL NIGHT\" bulbs />",
   "backstage-pass": "import { BackstagePass } from \"@/components/ui/backstage-pass\";\n\n<BackstagePass holderName=\"VIP MEMBER\" zone=\"PIT\" />",
   "wristband": "import { Wristband } from \"@/components/ui/wristband\";\n\n<Wristband text=\"BIGBULL 2026\" variant=\"vip\" serial=\"WB-0421\" />",
   "lanyard": "import { Lanyard } from \"@/components/ui/lanyard\";\n\n<Lanyard label=\"CONFERENCE 2026\">\n  <GuestCard />\n</Lanyard>",
   "jumbotron": "import { Jumbotron } from \"@/components/ui/jumbotron\";\n\n<Jumbotron title=\"BIGBULL CUP\" home=\"BULLS\" away=\"BEARS\" score={[3, 2]} />",
-  "fireworks": "import { Fireworks } from \"@/components/ui/fireworks\";\n\n<Fireworks active bursts={5} />",
   "ticket-stub-v2": "import { TicketStubV2 } from \"@/components/ui/ticket-stub-v2\";\n\n<TicketStubV2 eventName=\"BIGBULL MAIN STAGE\" serial=\"NO. 08421\" />",
   "tabbar": "import { TabBar } from \"@/components/ui/tabbar\"\n\n<TabBar items={items} value={value} onValueChange={handleChange} />",
   "pager-dots": "import { PagerDots } from \"@/components/ui/pager-dots\"\n\n<PagerDots count={5} value={2} onValueChange={handleChange} variant=\"dots\" />",
@@ -4525,8 +4390,6 @@ const waveUsage: Record<string, string> = {
   "hooks": "import { useCopy } from \"@/components/ui/lib/hooks\";\n\nconst { copied, copy } = useCopy();\n<button onClick={() => copy(\"BB-2026\")}>{copied ? \"Copied!\" : \"Copy\"}</button>",
   "use-ticket-audio": "import { useTicketAudio } from \"@/components/ui/lib/use-ticket-audio\";\n\nconst { muted, toggle } = useTicketAudio({ src: \"/sounds/stamp.mp3\" });\n<button onClick={toggle}>{muted ? \"Muted\" : \"Sound on\"}</button>",
   "status-dot": "import { StatusDot } from \"@/components/ui/status-dot\";\n\n<StatusDot level=\"full\" occupancyPercent={82} waitTime=\"12 min\" />",
-  "combobox-v2": "import { ComboboxV2 } from \"@/components/ui/combobox-v2\";\n\n<ComboboxV2 options={[{ value: \"a\", label: \"Orchestra\" }]} />",
-  "select-v2": "import { SelectV2 } from \"@/components/ui/select-v2\";\n\n<SelectV2 groups={[{ label: \"Floor\", options: [{ value: \"a\", label: \"Row A\" }] }]} />",
   "input-otp": "import { InputOtp } from \"@/components/ui/input-otp\";\n\n<InputOtp length={6} onComplete={(pin) => console.log(pin)} />",
   "form-validation": "import { useFormField, required } from \"@/components/ui/form-validation\";\n\nconst email = useFormField(\"\", [required()]);",
   "language-select": "import { LanguageSelect } from \"@/components/ui/language-select\";\n\n<LanguageSelect defaultValue=\"en\" />",
@@ -4572,7 +4435,6 @@ const waveUsage: Record<string, string> = {
   "sidebar-layout": "import { SidebarLayout } from \"@/components/ui/sidebar-layout\";\n\n<SidebarLayout sidebar={<nav>Menu</nav>}><main>Content</main></SidebarLayout>",
   "feedback-widget": "import { FeedbackWidget } from \"@/components/ui/feedback-widget\";\n\n<FeedbackWidget />",
   "badge-printer": "import { BadgePrinter } from \"@/components/ui/badge-printer\";\n\n<BadgePrinter name=\"ADA BULL\" role=\"SPEAKER\" />",
-  "stopwatch-v2": "import { StopwatchV2 } from \"@/components/ui/stopwatch-v2\";\n\n<StopwatchV2 />",
   "passport-stamp-grid": "import { PassportStampGrid } from \"@/components/ui/passport-stamp-grid\";\n\n<PassportStampGrid stamps={[{ id: \"1\", country: \"TR\", date: \"JUN 26\" }]} />",
   "library-due-date-card": "import { LibraryDueDateCard } from \"@/components/ui/library-due-date-card\";\n\n<LibraryDueDateCard borrower=\"ADA BULL\" />",
   "coat-check-tag": "import { CoatCheckTag } from \"@/components/ui/coat-check-tag\";\n\n<CoatCheckTag number=\"042\" />",
@@ -4657,7 +4519,6 @@ const wave1225Usage: Record<string, string> = {
   "row-expand": "import { RowExpand } from \"@/components/ui/row-expand\";\n\n<RowExpand />",
   "column-toggle": "import { ColumnToggle } from \"@/components/ui/column-toggle\";\n\n<ColumnToggle />",
   "wizard": "import { Wizard } from \"@/components/ui/wizard\";\n\n<Wizard />",
-  "stepper-v2": "import { StepperV2 } from \"@/components/ui/stepper-v2\";\n\n<StepperV2 />",
   "mega-menu": "import { MegaMenu } from \"@/components/ui/mega-menu\";\n\n<MegaMenu />",
   "drawer-nav": "import { DrawerNav } from \"@/components/ui/drawer-nav\";\n\n<DrawerNav />",
   "footer-nav": "import { FooterNav } from \"@/components/ui/footer-nav\";\n\n<FooterNav />",
@@ -4666,10 +4527,8 @@ const wave1225Usage: Record<string, string> = {
   "history-nav": "import { HistoryNav } from \"@/components/ui/history-nav\";\n\n<HistoryNav />",
   "page-tabs": "import { PageTabs } from \"@/components/ui/page-tabs\";\n\n<PageTabs />",
   "mobile-menu": "import { MobileMenu } from \"@/components/ui/mobile-menu\";\n\n<MobileMenu />",
-  "sidebar-v2": "import { SidebarV2 } from \"@/components/ui/sidebar-v2\";\n\n<SidebarV2 />",
   "flyout-v2": "import { FlyoutV2 } from \"@/components/ui/flyout-v2\";\n\n<FlyoutV2 />",
   "scroll-spy-v2": "import { ScrollSpyV2 } from \"@/components/ui/scroll-spy-v2\";\n\n<ScrollSpyV2 />",
-  "pagination-v2": "import { PaginationV2 } from \"@/components/ui/pagination-v2\";\n\n<PaginationV2 />",
   "search-filter-bar": "import { SearchFilterBar } from \"@/components/ui/search-filter-bar\";\n\n<SearchFilterBar />",
   "mention-list": "import { MentionList } from \"@/components/ui/mention-list\";\n\n<MentionList />",
   "dm-thread": "import { DmThread } from \"@/components/ui/dm-thread\";\n\n<DmThread />",
@@ -4741,8 +4600,6 @@ const wave1225Usage: Record<string, string> = {
   "ticket-validator": "import { TicketValidator } from \"@/components/ui/ticket-validator\";\n\n<TicketValidator />",
   "punch-clock": "import { PunchClock } from \"@/components/ui/punch-clock\";\n\n<PunchClock />",
   "mailbox": "import { Mailbox } from \"@/components/ui/mailbox\";\n\n<Mailbox />",
-  "medal-display": "import { MedalDisplay } from \"@/components/ui/medal-display\";\n\n<MedalDisplay />",
-  "trophy-shelf": "import { TrophyShelf } from \"@/components/ui/trophy-shelf\";\n\n<TrophyShelf />",
   "megaphone": "import { Megaphone } from \"@/components/ui/megaphone\";\n\n<Megaphone />",
   "score-keeper": "import { ScoreKeeper } from \"@/components/ui/score-keeper\";\n\n<ScoreKeeper />",
   "match-ticker": "import { MatchTicker } from \"@/components/ui/match-ticker\";\n\n<MatchTicker />",
@@ -4751,21 +4608,12 @@ const wave1225Usage: Record<string, string> = {
   "action-buttons": "import { ActionButtons } from \"@/components/ui/action-buttons\";\n\n<ActionButtons onAction={(id) => console.log(id)} />",
   "combo-buttons": "import { ComboButtons } from \"@/components/ui/combo-buttons\";\n\n<ComboButtons sequence={[\"A\", \"B\", \"X\"]} onComplete={() => console.log(\"combo\")} />",
   "health-bar": "import { HealthBar } from \"@/components/ui/health-bar\";\n\n<HealthBar value={72} max={100} />",
-  "mana-bar": "import { ManaBar } from \"@/components/ui/mana-bar\";\n\n<ManaBar value={64} max={100} />",
-  "xp-bar": "import { XpBar } from \"@/components/ui/xp-bar\";\n\n<XpBar value={780} max={1000} level={12} />",
-  "boss-bar": "import { BossBar } from \"@/components/ui/boss-bar\";\n\n<BossBar name=\"Gatekeeper Golem\" value={820} max={1000} phases={3} />",
   "team-frames": "import { TeamFrames } from \"@/components/ui/team-frames\";\n\n<TeamFrames members={[{ id: \"ada\", name: \"Ada Bull\", hp: 92 }]} />",
-  "damage-vignette": "import { DamageVignette } from \"@/components/ui/damage-vignette\";\n\n<DamageVignette hitKey={hits}>Arena view</DamageVignette>",
 };
 
 Object.assign(usage, wave1225Usage);
 
 const wavePropsDocs: Record<string, { name: string; type: string; description: string }[]> = {
-  "skeleton-v2": [
-    { name: "shimmer", type: "boolean", description: "Animated light sweep across the surface (default true)." },
-    { name: "lines", type: "number", description: "SkeletonText: number of placeholder lines (default 3)." },
-    { name: "className", type: "string", description: "Size the block via height/width utilities." },
-  ],
   "alert-dialog": [
     { name: "open", type: "boolean", description: "Controls visibility." },
     { name: "onOpenChange", type: "(open: boolean) => void", description: "Called on confirm/cancel/Escape." },
@@ -4856,9 +4704,6 @@ const wavePropsDocs: Record<string, { name: string; type: string; description: s
     { name: "selected", type: "string | string[]", description: "Controlled selection." },
     { name: "defaultSelected", type: "string | string[]", description: "Uncontrolled initial selection." },
     { name: "onSelectionChange", type: "(selected: string | string[]) => void", description: "Change handler." },
-  ],
-  "dropdown-menu-v2": [
-    { name: "items", type: "DropdownMenuItem[]", description: "Menu items with submenu/checkbox/radio/danger support." },
   ],
   "heading": [
     { name: "level", type: "1 | 2 | 3 | 4 | 5 | 6", description: "Heading depth; drives size, weight and staggered entrance delay." },
@@ -5309,11 +5154,6 @@ const wavePropsDocs: Record<string, { name: string; type: string; description: s
     { name: "time", type: "string", description: "Time as HH:MM." },
     { name: "className", type: "string", description: "Additional classes." },
   ],
-  "neon-sign": [
-    { name: "text", type: "string", description: "Sign text, rendered uppercase mono." },
-    { name: "color", type: "\"accent\" | \"destructive\" | \"foreground\"", description: "Glow tone." },
-    { name: "className", type: "string", description: "Additional classes." },
-  ],
   "marquee-bulbs": [
     { name: "text", type: "string", description: "Scrolling marquee text." },
     { name: "bulbs", type: "boolean", description: "Render the chasing bulb row." },
@@ -5341,11 +5181,6 @@ const wavePropsDocs: Record<string, { name: string; type: string; description: s
     { name: "away", type: "string", description: "Away team label." },
     { name: "score", type: "[number, number]", description: "Home and away scores." },
     { name: "children", type: "React.ReactNode", description: "Extra scoreboard slots." },
-  ],
-  "fireworks": [
-    { name: "active", type: "boolean", description: "Loop the show while true." },
-    { name: "bursts", type: "number", description: "Number of rockets." },
-    { name: "className", type: "string", description: "Additional classes." },
   ],
   "ticket-stub-v2": [
     { name: "eventName", type: "string", description: "Event details row." },
@@ -5504,28 +5339,9 @@ const wavePropsDocs: Record<string, { name: string; type: string; description: s
     { name: "max", type: "number", description: "Maximum health (default 100)." },
     { name: "segments", type: "number", description: "Segment count (default 10)." },
   ],
-  "mana-bar": [
-    { name: "value", type: "number", description: "Current energy (required)." },
-    { name: "max", type: "number", description: "Maximum energy (default 100)." },
-  ],
-  "xp-bar": [
-    { name: "value", type: "number", description: "Current experience (required)." },
-    { name: "max", type: "number", description: "Level threshold (default 100)." },
-    { name: "level", type: "number", description: "Badge level (default 1)." },
-  ],
-  "boss-bar": [
-    { name: "name", type: "string", description: "Encounter title (required)." },
-    { name: "value", type: "number", description: "Current boss health (required)." },
-    { name: "max", type: "number", description: "Maximum boss health (default 1000)." },
-    { name: "phases", type: "number", description: "Phase tick count (default 3)." },
-  ],
   "team-frames": [
     { name: "members", type: "TeamFramesMember[]", description: "Party roster with hp and status (required)." },
     { name: "onSelect", type: "(id: string) => void", description: "Member select callback." },
-  ],
-  "damage-vignette": [
-    { name: "hitKey", type: "number", description: "Increment to flash the edge vignette (required)." },
-    { name: "intensity", type: "number", description: "Flash opacity (default 0.55)." },
   ],
 };
 
@@ -5702,17 +5518,6 @@ const wavePropsDocs2: Record<string, { name: string; type: string; description: 
   "wishlist-button": [
     { name: "onToggle", type: "(active: boolean) => void", description: "Wishlist toggle callback." },
     { name: "size", type: '"sm" | "md" | "lg"', description: "Button size (default 'md')." },
-  ],
-  "combobox-v2": [
-    { name: "options", type: "ComboboxV2Option[]", description: "Static options (omit when using loadOptions)." },
-    { name: "loadOptions", type: "(query: string, page: number) => Promise<{ options: ComboboxV2Option[]; hasMore: boolean }>", description: "Async page loader with infinite scroll." },
-    { name: "value", type: "string", description: "Controlled selected value." },
-    { name: "onSelectionChange", type: "(value: string) => void", description: "Selection callback." },
-  ],
-  "select-v2": [
-    { name: "groups", type: "SelectV2Group[]", description: "Option groups with sticky headers (required)." },
-    { name: "value", type: "string", description: "Controlled selected value." },
-    { name: "onValueChange", type: "(value: string) => void", description: "Selection callback." },
   ],
   "input-otp": [
     { name: "length", type: "number", description: "Box count (default 6)." },
@@ -5938,9 +5743,6 @@ const wavePropsDocs2: Record<string, { name: string; type: string; description: 
     { name: "name", type: "string", description: "Badge holder name." },
     { name: "role", type: "string", description: "Role line." },
     { name: "onPrint", type: "() => void", description: "Fires when printing finishes." },
-  ],
-  "stopwatch-v2": [
-    { name: "label", type: "string", description: "Header label (default 'CHRONO')." },
   ],
   "passport-stamp-grid": [
     { name: "stamps", type: "PassportStamp[]", description: "Stamps with id, country, date (required)." },

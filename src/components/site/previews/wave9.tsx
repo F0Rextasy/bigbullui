@@ -12,13 +12,11 @@ import { Postmark } from "@/components/ui/postmark";
 import { CassetteTape } from "@/components/ui/cassette-tape";
 import { VinylRecord } from "@/components/ui/vinyl-record";
 import { FlipClock } from "@/components/ui/flip-clock";
-import { NeonSign } from "@/components/ui/neon-sign";
 import { MarqueeBulbs } from "@/components/ui/marquee-bulbs";
 import { BackstagePass } from "@/components/ui/backstage-pass";
 import { Wristband } from "@/components/ui/wristband";
 import { Lanyard } from "@/components/ui/lanyard";
 import { Jumbotron } from "@/components/ui/jumbotron";
-import { Fireworks } from "@/components/ui/fireworks";
 import { TicketStubV2 } from "@/components/ui/ticket-stub-v2";
 
 export const wave9Previews: Record<string, React.ComponentType> = {
@@ -72,9 +70,6 @@ export const wave9Previews: Record<string, React.ComponentType> = {
   "flip-clock": function FlipClockPreview() {
     return <FlipClock time="14:30" />;
   },
-  "neon-sign": function NeonSignPreview() {
-    return <NeonSign text="BIGBULL UI" color="accent" />;
-  },
   "marquee-bulbs": function MarqueeBulbsPreview() {
     return <MarqueeBulbs text="BIGBULL" bulbs={true} />;
   },
@@ -89,9 +84,6 @@ export const wave9Previews: Record<string, React.ComponentType> = {
   },
   "jumbotron": function JumbotronPreview() {
     return <Jumbotron title="BIGBULL" home="Team A" away="Team B" score={[42, 38]} />;
-  },
-  "fireworks": function FireworksPreview() {
-    return <Fireworks active={true} bursts={5} />;
   },
   "ticket-stub-v2": function TicketStubV2Preview() {
     return <TicketStubV2 event="Bigbull Concert" date="09/05/2026" serial="BB-2026-001" tear={false} />;

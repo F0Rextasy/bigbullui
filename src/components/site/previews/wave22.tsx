@@ -1,8 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { ComboboxV2 } from "@/components/ui/combobox-v2";
-import { SelectV2 } from "@/components/ui/select-v2";
 import { InputOtp } from "@/components/ui/input-otp";
 import { useFormField, required, minLength } from "@/components/ui/form-validation";
 import { LanguageSelect } from "@/components/ui/language-select";
@@ -77,39 +75,7 @@ function EmailValidationDemo() {
 }
 
 export const wave22Previews: Record<string, React.ComponentType> = {
-  "combobox-v2": function ComboboxV2Preview() {
-    const [value, setValue] = React.useState("orch");
-    return (
-      <div className="w-full max-w-xs">
-        <ComboboxV2
-          value={value}
-          onSelectionChange={(v) => setValue(v)}
-          options={[
-            { value: "orch", label: "Orchestra" },
-            { value: "balc", label: "Balcony" },
-            { value: "vip", label: "VIP Box" },
-          ]}
-        />
-      </div>
-    );
-  },
 
-  "select-v2": function SelectV2Preview() {
-    const [value, setValue] = React.useState("b1");
-    return (
-      <div className="w-full max-w-xs">
-        <SelectV2
-          value={value}
-          onValueChange={(v) => setValue(v)}
-          label="Tier"
-          groups={[
-            { label: "Floor", options: [{ value: "a1", label: "Row A" }, { value: "b1", label: "Row B" }] },
-            { label: "Upper", options: [{ value: "c1", label: "Balcony", disabled: true }] },
-          ]}
-        />
-      </div>
-    );
-  },
 
   "input-otp": function InputOtpPreview() {
     const [pin, setPin] = React.useState("");

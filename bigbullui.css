@@ -10,6 +10,7 @@
 
 /* Ticket Stub — light: warm cream stub */
 :root, .light {
+  color-scheme: light;
   --background: #f6f0e0;
   --foreground: #17130c;
   --muted: #ece3cc;
@@ -39,6 +40,7 @@
 
 /* Ticket Stub — dark: night stub */
 .dark {
+  color-scheme: dark;
   --background: #16120b;
   --foreground: #f3ead3;
   --muted: #241e13;
@@ -203,14 +205,6 @@
   from { opacity: 0; transform: scale(0.6); }
   to { opacity: 1; transform: scale(1); }
 }
-@keyframes neonFlicker {
-  0%, 100% { text-shadow: 0 0 5px var(--neon-glow, var(--accent)), 0 0 10px var(--neon-glow, var(--accent)), 0 0 15px var(--neon-glow, var(--accent)); }
-  50% { text-shadow: 0 0 2px var(--neon-glow, var(--accent)), 0 0 5px var(--neon-glow, var(--accent)), 0 0 8px var(--neon-glow, var(--accent)); }
-}
-@keyframes buzzLetter {
-  from { text-shadow: 0 0 3px currentColor, 0 0 5px currentColor; }
-  to { text-shadow: 0 0 8px currentColor, 0 0 12px currentColor; }
-}
 @keyframes secDraw {
   from { stroke-dashoffset: var(--sec-dash, 138.23); }
 }
@@ -223,47 +217,13 @@
   10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
   20%, 40%, 60%, 80% { transform: translateX(4px); }
 }
-@keyframes highlightIn {
-  from { background-size: 0% 100%; }
-  to { background-size: 100% 100%; }
-}
-@keyframes clockFlip {
-  from { transform: translateY(0) rotate(0deg); }
-  to { transform: translateY(-100%) rotate(180deg); }
-}
 @keyframes loadingDotsBounce {
   0%, 80%, 100% { transform: translateY(0); }
   40% { transform: translateY(-8px); }
 }
-@keyframes slideIn {
-  from { transform: translateY(8px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-@keyframes typewriterBlink {
-  from { border-color: transparent; }
-  to { border-color: currentColor; }
-}
-@keyframes likeBurst {
-  0% { opacity: 0; transform: scale(0); }
-  50% { opacity: 1; transform: scale(1.2); }
-  100% { opacity: 0; transform: scale(0); }
-}
-@keyframes liveBadgeBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
-}
-@keyframes typingDotBounce {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-8px); }
-}
 @keyframes laserSweep {
   0%, 100% { transform: translateY(4%); opacity: 0.9; }
   50% { transform: translateY(92%); opacity: 1; }
-}
-@keyframes pulseRingSweep {
-  0% { transform: scale(0.96); opacity: 0.9; }
-  50% { transform: scale(1.06); opacity: 0.3; }
-  100% { transform: scale(0.96); opacity: 0.9; }
 }
 @keyframes radarIn {
   from { opacity: 0; transform: scale(0.6); transform-origin: center; }
@@ -290,9 +250,7 @@
   to { transform: scaleX(1); transform-origin: left; }
 }
 
-
 /* Component keyframes */
-@keyframes airmailUnfold { from { transform: translateY(20px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
 @keyframes apiKeyStamp { 0% { transform: scale(0.8); opacity: 0; } 60% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes arWave { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
 @keyframes avSpin { to { transform: rotate(360deg); } }
@@ -300,7 +258,6 @@
 @keyframes blShine { 0% { transform: translateX(-120%) rotate(25deg); } 100% { transform: translateX(220%) rotate(25deg); } }
 @keyframes bentoIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes bcCheck { 0% { transform: scale(0.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
-@keyframes bossSweep { from { opacity: 0.2; } to { opacity: 1; } }
 @keyframes bcPop { from { transform: scale(0); opacity: 0; } }
 @keyframes bpFill { from { transform: scaleX(0); } }
 @keyframes bltGrow { from { width: 0; } }
@@ -311,10 +268,7 @@
 @keyframes cpIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes countZoom { 0% { transform: scale(0.6); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.15); } }
 @keyframes csIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes cfShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @keyframes cfCheck { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
-@keyframes currencyPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-@keyframes dmgFlash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes dragSortPop { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
 @keyframes dnPanel { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @keyframes durIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
@@ -322,29 +276,19 @@
 @keyframes envFlapOpen { from { transform: rotateX(-85deg); opacity: 0.4; } to { transform: rotateX(0deg); opacity: 1; } }
 @keyframes errStamp { 0% { transform: scale(1.6) rotate(-14deg); opacity: 0; } 60% { transform: scale(0.95) rotate(-8deg); opacity: 1; } 100% { transform: scale(1) rotate(-8deg); opacity: 1; } }
 @keyframes exSwap { from { transform: rotate(0); } to { transform: rotate(180deg); } }
-@keyframes fireworkRise { 0% { transform: translate(-50%, 0) scale(0.4); opacity: 0; } 15% { opacity: 1; } 60% { transform: translate(-50%, -140px) scale(1); opacity: 1; } 100% { transform: translate(-50%, -170px) scale(0.8); opacity: 0; } }
-@keyframes fireworkSpread { 0% { transform: translate(-50%, -50%) translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; } }
 @keyframes forgotCheck { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 @keyframes gachaIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes gmPop { 0% { transform: scale(0.85) rotate(-3deg); opacity: 0; } 70% { transform: scale(1.05) rotate(1deg); } 100% { transform: scale(1) rotate(0); opacity: 1; } }
 @keyframes gmRibbon { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@keyframes hpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes hsLeft { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes hsRight { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes hgGrow { from { transform: scaleY(0); } }
 @keyframes icSlide { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
 @keyframes invScale { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 @keyframes lcDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes loginShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-@keyframes crateShake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
-@keyframes lowHp { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
 @keyframes mbFlag { 0% { transform: rotate(0deg); } 100% { transform: rotate(45deg); } }
 @keyframes mbLetter { 0% { transform: translateY(-20px) scale(0.8); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 0; } }
-@keyframes mbBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-@keyframes mpShimmer { from { transform: translateX(-100%); } to { transform: translateX(220%); } }
-@keyframes marqueeSlide { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
 @keyframes masonryIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes mdShine { 0% { transform: translateX(-120%); } 100% { transform: translateX(220%); } }
 @keyframes meShimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
 @keyframes mgWave { 0%, 100% { transform: scaleY(1); opacity: 0.4; } 50% { transform: scaleY(1.6); opacity: 1; } }
 @keyframes mcPop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
@@ -360,31 +304,20 @@
 @keyframes pcZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
 @keyframes pcFeed { from { transform: translateY(-16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes qaFlash { from { background-color: var(--accent); } to { background-color: transparent; } }
-@keyframes qcPop { 0% { transform: scale(0.85); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
-@keyframes receiptFeed { from { transform: translateY(-100%); } to { transform: translateY(0); } }
 @keyframes rlRun { 0% { transform: translateX(-100%) scaleX(0.4); } 50% { transform: translateX(30%) scaleX(0.5); } 100% { transform: translateX(100%) scaleX(0.4); } }
 @keyframes skPulse { 0% { transform: scale(1.25); color: var(--accent); } 100% { transform: scale(1); } }
-@keyframes snowFall { 0% { transform: translateY(-12px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(150px); opacity: 0; } }
 @keyframes sessionSlide { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes sessionOut { to { opacity: 0; transform: translateX(24px); } }
-@keyframes setStamp { 0% { transform: scale(0.7); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-@keyframes skeletonV2Sweep { 100% { transform: translateX(100%); } }
 @keyframes speedDialScaleIn { from { opacity: 0; transform: scale(0.8) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 @keyframes splitIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes spotlightPulseRing { 0% { box-shadow: 0 0 0 0 var(--ring); opacity: 0.6; } 100% { box-shadow: 0 0 0 12px transparent; opacity: 0; } }
-@keyframes sfUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes sfUp2 { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes sbIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
-@keyframes teamStamp { 0% { transform: scale(0.8); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
 @keyframes tsSel { from { transform: scale(0.92); } to { transform: scale(1); } }
 @keyframes stubTear { from { transform: rotate(0deg) translateY(0); } to { transform: rotate(-30deg) translateY(20px); } }
-@keyframes tvBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-@keyframes trIn { 0% { transform: translateY(-14px) scale(0.8); opacity: 0; } 70% { transform: translateY(2px) scale(1.05); opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
 @keyframes tutRing { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 @keyframes twofaScan { 0% { top: 4%; opacity: 0.9; } 50% { top: 92%; opacity: 1; } 100% { top: 4%; opacity: 0.9; } }
 @keyframes upShine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(220%); } }
-@keyframes usagePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-@keyframes waxSealPress { from { transform: scale(1); } to { transform: scale(0.9) rotate(-5deg); } }
 @keyframes wishlistBurst { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-24px) scale(0.8); opacity: 0; } }
 
 @layer base {

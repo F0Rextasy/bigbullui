@@ -8,7 +8,6 @@ import { CreditCard } from "@/components/ui/credit-card";
 import { FileUploadList } from "@/components/ui/file-upload-list";
 import { trapFocus } from "@/components/ui/lib/focus-trap";
 import { useCopy, useLocalStorage } from "@/components/ui/lib/hooks";
-import { SkeletonV2, SkeletonText, SkeletonCard } from "@/components/ui/skeleton-v2";
 import { StatusDot } from "@/components/ui/status-dot";
 
 export const wave12Previews: Record<string, React.ComponentType> = {
@@ -147,17 +146,6 @@ export const wave12Previews: Record<string, React.ComponentType> = {
     );
   },
 
-  "skeleton-v2": function SkeletonV2Preview() {
-    return (
-      <div className="grid w-full max-w-2xl gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card p-4">
-          <SkeletonText lines={3} />
-        </div>
-        <SkeletonCard className="h-32" />
-        <SkeletonV2 className="h-4 w-48 md:col-span-2" />
-      </div>
-    );
-  },
 
   "status-dot": function StatusDotPreview() {
     return (

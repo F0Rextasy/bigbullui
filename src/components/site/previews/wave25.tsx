@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { BadgePrinter } from "@/components/ui/badge-printer";
-import { StopwatchV2 } from "@/components/ui/stopwatch-v2";
 import { PassportStampGrid } from "@/components/ui/passport-stamp-grid";
 import { LibraryDueDateCard } from "@/components/ui/library-due-date-card";
 import { CoatCheckTag } from "@/components/ui/coat-check-tag";
@@ -21,9 +20,6 @@ export const wave25Previews: Record<string, React.ComponentType> = {
     return <BadgePrinter />;
   },
 
-  "stopwatch-v2": function StopwatchV2Preview() {
-    return <StopwatchV2 />;
-  },
 
   "passport-stamp-grid": function PassportStampGridPreview() {
     return (

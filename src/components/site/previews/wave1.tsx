@@ -18,7 +18,6 @@ import { Item } from "@/components/ui/item";
 import { LoadingButton } from "@/components/ui/loading-button";
 import { CheckboxGroup } from "@/components/ui/checkbox-group";
 import { Listbox } from "@/components/ui/listbox";
-import { DropdownMenuV2 } from "@/components/ui/dropdown-menu-v2";
 
 export const wave1Previews: Record<string, React.ComponentType> = {
   "alert-dialog": () => {
@@ -255,26 +254,4 @@ export const wave1Previews: Record<string, React.ComponentType> = {
     );
   },
 
-  "dropdown-menu-v2": () => {
-    const items = [
-      { id: "1", label: "New project", shortcut: "⌘N" },
-      { id: "2", label: "Open…", shortcut: "⌘O" },
-      { id: "sep-1", label: "sep-1", separator: true },
-      {
-        id: "3",
-        label: "Recent",
-        submenu: [
-          { id: "3a", label: "Project 1", shortcut: "⌘1" },
-          { id: "3b", label: "Project 2", shortcut: "⌘2" },
-          { id: "sep-1", label: "sep-1", separator: true },
-          { id: "3c", label: "Project 3", shortcut: "⌘3" },
-        ],
-      },
-      { id: "4", label: "Export", checkbox: true },
-      { id: "5", label: "Dangerous action", danger: true },
-      { id: "6", label: "Edit settings", radioGroup: "profile", radioValue: "edit" },
-    ];
-
-    return <DropdownMenuV2 items={items} />;
-  },
 };

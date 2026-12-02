@@ -2,10 +2,8 @@
 
 import * as React from "react";
 import { MobileMenu } from "@/components/ui/mobile-menu";
-import { SidebarV2 } from "@/components/ui/sidebar-v2";
 import { FlyoutV2 } from "@/components/ui/flyout-v2";
 import { ScrollSpyV2 } from "@/components/ui/scroll-spy-v2";
-import { PaginationV2 } from "@/components/ui/pagination-v2";
 import { SearchFilterBar } from "@/components/ui/search-filter-bar";
 import { MentionList } from "@/components/ui/mention-list";
 import { DmThread } from "@/components/ui/dm-thread";
@@ -40,10 +38,8 @@ export const wave16Previews: Record<string, React.ComponentType> = {
       </div>
     );
   },
-  "sidebar-v2": () => <SidebarV2 items={[{ id: "1", label: "General", children: [{ id: "1a", label: "Profile" }] }]} />,
   "flyout-v2": () => <FlyoutV2 items={[{ id: "1", label: "Tickets", children: [{ id: "a", label: "Purchase" }] }]} />,
   "scroll-spy-v2": () => <ScrollSpyV2 sections={[{ id: "a", label: "Section A" }, { id: "b", label: "Section B" }]} />,
-  "pagination-v2": () => <PaginationV2 totalPages={10} />,
   "search-filter-bar": () => <SearchFilterBar placeholder="Search tickets…" filters={[{ id: "vip", label: "VIP" }]} />,
   "mention-list": () => <MentionList users={[{ id: "1", name: "Ada", initials: "AL", handle: "@ada" }]} />,
   "dm-thread": () => <DmThread name="Ada" initials="AL" online messages={[{ id: "1", body: "Hey there!", time: "14:02", mine: true }]} />,

@@ -58,6 +58,13 @@ if (checkOnly) {
   }
   console.log(`generate-icon-components: ${icons.size} named icon components verified.`);
 } else {
-  fs.writeFileSync(outFile, nextContent);
-  console.log(`generate-icon-components: ${icons.size} named icon components written to packages/icons/src/named-icons.tsx`);
+  const existing = fs.existsSync(outFile) ? fs.readFileSync(outFile, "utf8").replace(/\r\n/g, "\n") : "";
+  if (existing === nextContent) {
+    console.log(`generate-icon-components: ${icons.size} named icon components already up to date.`);
+  } else {
+    const tmpFile = `${outFile}.${process.pid}.tmp`;
+    fs.writeFileSync(tmpFile, nextContent);
+    fs.renameSync(tmpFile, outFile);
+    console.log(`generate-icon-components: ${icons.size} named icon components written to packages/icons/src/named-icons.tsx`);
+  }
 }

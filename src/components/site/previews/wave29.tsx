@@ -1,10 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { LowHpPulse } from "@/components/ui/low-hp-pulse";
 import { RespawnTimer } from "@/components/ui/respawn-timer";
 import { ScorePopup } from "@/components/ui/score-popup";
-import { ComboCounter } from "@/components/ui/combo-counter";
 import { KillFeed } from "@/components/ui/kill-feed";
 import { CountdownStart } from "@/components/ui/countdown-start";
 import { AchievementToast } from "@/components/ui/achievement-toast";
@@ -12,12 +10,8 @@ import { BattlePassTrack } from "@/components/ui/battle-pass-track";
 import { TournamentBracket } from "@/components/ui/tournament-bracket";
 import { InventoryGrid } from "@/components/ui/inventory-grid";
 import { ItemSlot } from "@/components/ui/item-slot";
-import { LootBox } from "@/components/ui/loot-box";
-import { GachaPull } from "@/components/ui/gacha-pull";
 import { DailyRewards } from "@/components/ui/daily-rewards";
 import { ShopGrid } from "@/components/ui/shop-grid";
-import { QuestList } from "@/components/ui/quest-list";
-import { QuestTracker } from "@/components/ui/quest-tracker";
 import { DialogueBox } from "@/components/ui/dialogue-box";
 import { TutorialHighlight } from "@/components/ui/tutorial-highlight";
 import { MatchmakingLobby } from "@/components/ui/matchmaking-lobby";
@@ -32,13 +26,6 @@ import { CrosshairPicker } from "@/components/ui/crosshair-picker";
 import { ReplayControls } from "@/components/ui/replay-controls";
 
 export const wave29Previews: Record<string, React.ComponentType> = {
-  "low-hp-pulse": function LowHpPulsePreview() {
-    return (
-      <div className="w-full max-w-xs">
-        <LowHpPulse />
-      </div>
-    );
-  },
 
   "respawn-timer": function RespawnTimerPreview() {
     return (
@@ -57,9 +44,6 @@ export const wave29Previews: Record<string, React.ComponentType> = {
     );
   },
 
-  "combo-counter": function ComboCounterPreview() {
-    return <ComboCounter count={24} best={61} />;
-  },
 
   "kill-feed": function KillFeedPreview() {
     return (
@@ -125,17 +109,7 @@ export const wave29Previews: Record<string, React.ComponentType> = {
     );
   },
 
-  "loot-box": function LootBoxPreview() {
-    return <LootBox />;
-  },
 
-  "gacha-pull": function GachaPullPreview() {
-    return (
-      <div className="w-full max-w-xs">
-        <GachaPull />
-      </div>
-    );
-  },
 
   "daily-rewards": function DailyRewardsPreview() {
     return (
@@ -153,21 +127,7 @@ export const wave29Previews: Record<string, React.ComponentType> = {
     );
   },
 
-  "quest-list": function QuestListPreview() {
-    return (
-      <div className="w-full max-w-md">
-        <QuestList />
-      </div>
-    );
-  },
 
-  "quest-tracker": function QuestTrackerPreview() {
-    return (
-      <div className="w-full max-w-xs">
-        <QuestTracker />
-      </div>
-    );
-  },
 
   "dialogue-box": function DialogueBoxPreview() {
     return (

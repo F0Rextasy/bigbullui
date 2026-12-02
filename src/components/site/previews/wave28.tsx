@@ -6,11 +6,7 @@ import { DPad } from "@/components/ui/d-pad";
 import { ActionButtons } from "@/components/ui/action-buttons";
 import { ComboButtons } from "@/components/ui/combo-buttons";
 import { HealthBar } from "@/components/ui/health-bar";
-import { ManaBar } from "@/components/ui/mana-bar";
-import { XpBar } from "@/components/ui/xp-bar";
-import { BossBar } from "@/components/ui/boss-bar";
 import { TeamFrames } from "@/components/ui/team-frames";
-import { DamageVignette } from "@/components/ui/damage-vignette";
 
 export const wave28Previews: Record<string, React.ComponentType> = {
   joystick: function JoystickPreview() {
@@ -78,37 +74,8 @@ export const wave28Previews: Record<string, React.ComponentType> = {
     );
   },
 
-  "mana-bar": function ManaBarPreview() {
-    return (
-      <div className="w-full max-w-xs">
-        <ManaBar value={64} max={100} />
-      </div>
-    );
-  },
 
-  "xp-bar": function XpBarPreview() {
-    return (
-      <div className="w-full max-w-xs">
-        <XpBar value={780} max={1000} level={12} />
-      </div>
-    );
-  },
 
-  "boss-bar": function BossBarPreview() {
-    const [hp, setHp] = React.useState(820);
-    return (
-      <div className="w-full max-w-md space-y-2">
-        <BossBar name="Gatekeeper Golem" value={hp} max={1000} phases={3} />
-        <button
-          type="button"
-          onClick={() => setHp((v) => (v <= 0 ? 1000 : v - 120))}
-          className="mx-auto block min-h-11 touch-none rounded-md border border-foreground px-4 font-mono text-xs font-bold"
-        >
-          STRIKE 120
-        </button>
-      </div>
-    );
-  },
 
   "team-frames": function TeamFramesPreview() {
     const [active, setActive] = React.useState("ada");
@@ -127,23 +94,4 @@ export const wave28Previews: Record<string, React.ComponentType> = {
     );
   },
 
-  "damage-vignette": function DamageVignettePreview() {
-    const [hits, setHits] = React.useState(0);
-    return (
-      <div className="flex w-full max-w-sm flex-col items-center gap-2">
-        <DamageVignette hitKey={hits} className="w-full rounded-lg border border-border">
-          <div className="flex min-h-28 items-center justify-center bg-card font-mono text-xs text-muted-foreground">
-            ARENA VIEW · HITS {hits}
-          </div>
-        </DamageVignette>
-        <button
-          type="button"
-          onClick={() => setHits((h) => h + 1)}
-          className="min-h-11 touch-none rounded-md border-2 border-destructive/60 px-4 font-mono text-xs font-bold text-destructive"
-        >
-          TAKE HIT
-        </button>
-      </div>
-    );
-  },
 };

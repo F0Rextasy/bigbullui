@@ -4,6 +4,10 @@ import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registrySrc = fs.readFileSync(path.join(rootDir, "src/lib/registry-site.ts"), "utf8");
+const blocksDir = path.join(rootDir, "src/components/blocks");
+const blockCount = fs.existsSync(blocksDir)
+  ? fs.readdirSync(blocksDir).filter((f) => f.endsWith(".tsx")).length
+  : 75;
 
 const entries = [
   ...registrySrc.matchAll(
@@ -23,7 +27,7 @@ const SECTIONS = [
   { title: "Navigation", blurb: "command bars, tabs, sidebars and wayfinding", categories: ["navigation"] },
 ];
 
-let blocks = `<details open>\n<summary><strong>Catalog Summary (${entries.length} Components)</strong> — browse full index at <a href="https://ui.bigbullapp.com/docs">ui.bigbullapp.com/docs</a></summary>\n\n`;
+let blocks = `<details open>\n<summary><strong>Catalog Summary (${entries.length} Components · ${blockCount} Blocks)</strong> · browse full index at <a href="https://ui.bigbullapp.com/docs">ui.bigbullapp.com/docs</a></summary>\n\n`;
 blocks += `| Group | Count | Highlights |\n|---|---:|---|\n`;
 for (const section of SECTIONS) {
   const rows = entries.filter((e) => section.categories.includes(e.category));
@@ -32,7 +36,7 @@ for (const section of SECTIONS) {
     .slice(0, 6)
     .map((r) => `[\`${r.name}\`](https://ui.bigbullapp.com/docs/${r.name})`)
     .join(", ");
-  blocks += `| **${section.title}** — ${section.blurb} | ${rows.length} | ${sample} |\n`;
+  blocks += `| **${section.title}**: ${section.blurb} | ${rows.length} | ${sample} |\n`;
 }
 blocks += `\nFull catalog: [Component Docs](https://ui.bigbullapp.com/docs) · [Page Blocks](https://ui.bigbullapp.com/blocks) · [Icons](https://ui.bigbullapp.com/icons) · [llms-full.txt](https://ui.bigbullapp.com/llms-full.txt)\n`;
 blocks += `</details>\n`;
@@ -52,16 +56,17 @@ const count = entries.length;
 const head = lines
   .slice(0, start)
   .join("\n")
-  .replace(/\d+ tactile/, `${count} tactile`)
-  .replace(/\*\*\d+ Crafted Components\*\*/, `**${count} Crafted Components**`);
+  .replace(/\d+ zero-dependency React 19/, `${count} zero-dependency React 19`)
+  .replace(/\*\*\d+ Production Components\*\*/, `**${count} Production Components**`)
+  .replace(/\d+ page blocks/, `${blockCount} page blocks`);
 const out = head + "\n" + blocks + lines.slice(endExcl).join("\n");
 if (process.argv.includes("--check")) {
   if (normalized !== out) {
-    console.error("generate-readme: README.md is out of date — run node scripts/generate-readme.mjs");
+    console.error("generate-readme: README.md is out of date. Run node scripts/generate-readme.mjs");
     process.exit(1);
   }
-  console.log(`generate-readme: README.md up to date (${count} components across ${SECTIONS.length} sections, ${Buffer.byteLength(out, "utf8")} bytes)`);
+  console.log(`generate-readme: README.md up to date (${count} components, ${blockCount} blocks across ${SECTIONS.length} sections, ${Buffer.byteLength(out, "utf8")} bytes)`);
 } else {
   fs.writeFileSync(readmePath, eol === "\r\n" ? out.replace(/\n/g, "\r\n") : out);
-  console.log(`generate-readme: ${count} components summarized (${Buffer.byteLength(out, "utf8")} bytes)`);
+  console.log(`generate-readme: ${count} components, ${blockCount} blocks summarized (${Buffer.byteLength(out, "utf8")} bytes)`);
 }

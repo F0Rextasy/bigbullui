@@ -49,7 +49,7 @@ const TextDiff = ({ before = "", after = "", mode = "inline" }: TextDiffProps) =
         key={i}
         className={cn(
           "underline underline-accent",
-          "animate-[slideIn_0.2s_ease-out_both] motion-reduce:animate-none"
+          "animate-[slide-in_0.2s_ease-out_both] motion-reduce:animate-none"
         )}
       >
         {word}{" "}
@@ -68,7 +68,7 @@ const TextDiff = ({ before = "", after = "", mode = "inline" }: TextDiffProps) =
         key={i}
         className={cn(
           "line-through line-through-destructive",
-          "animate-[slideIn_0.2s_ease-out_both] motion-reduce:animate-none"
+          "animate-[slide-in_0.2s_ease-out_both] motion-reduce:animate-none"
         )}
       >
         {word}{" "}

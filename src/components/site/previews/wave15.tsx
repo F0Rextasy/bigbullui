@@ -17,7 +17,6 @@ import { TableSummary } from "@/components/ui/table-summary";
 import { RowExpandList } from "@/components/ui/row-expand";
 import { ColumnToggle } from "@/components/ui/column-toggle";
 import { Wizard } from "@/components/ui/wizard";
-import { StepperV2 } from "@/components/ui/stepper-v2";
 import { MegaMenu } from "@/components/ui/mega-menu";
 import { DrawerNav } from "@/components/ui/drawer-nav";
 import { FooterNav } from "@/components/ui/footer-nav";
@@ -59,7 +58,6 @@ export const wave15Previews: Record<string, React.ComponentType> = {
   "row-expand": () => <RowExpandList items={[{ id: "1", label: "Details", detail: "Expanded row content" }]} />,
   "column-toggle": () => <ColumnToggle columns={[{ id: "name", label: "Name" }, { id: "qty", label: "Qty", visible: false }]} />,
   "wizard": () => <Wizard steps={[{ id: "1", title: "Seat" }, { id: "2", title: "Payment" }]}><div /><div /></Wizard>,
-  "stepper-v2": () => <StepperV2 current={1} steps={[{ id: "1", title: "Seat" }, { id: "2", title: "Payment" }]} />,
   "mega-menu": () => <MegaMenu trigger="Menu ▾" columns={[{ title: "Tickets", links: [{ label: "Purchase" }] }]} />,
   "drawer-nav": function DrawerNavPreview() {
     const [open, setOpen] = React.useState(false);

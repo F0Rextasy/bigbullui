@@ -1,59 +1,75 @@
 ---
 name: bigbullui
-description: Build and customize React interfaces with the independent bigbullui component library and Tailwind CSS v4. Use when installing bigbullui, choosing components, applying Ticket Stub design tokens, or preserving accessible interaction and dark mode in bigbullui projects.
+description: Build tactile, accessible React 19 + Tailwind CSS v4 interfaces with bigbullui (0 external dependencies, Ticket Stub design language). Use when installing bigbullui, choosing components or full page blocks, connecting the local MCP server, applying Ticket Stub tokens, or preventing generic purple-gradient AI UI slop.
 license: MIT
 ---
 
-# bigbullui skill
+# bigbullui Agent Skill (v2.0)
 
-Use bigbullui components in any React + Tailwind CSS v4 project. Open source, MIT licensed.
+Build React 19 + Tailwind CSS v4 interfaces with `bigbullui`: 634 zero-dependency components, 75 page blocks, and 1,099 custom stroke icons (`bigbullicons`), MIT licensed.
 
-## Install (npm)
+## 1. Choose the Right Install Path
+
+Prefer the CLI (copy-paste ownership) when editing an application repository. Use the all-in-one npm package only when the user explicitly prefers package imports.
 
 ```bash
+# Recommended: CLI copy-paste (zero runtime dependencies added)
+npx bigbullui init
+npx bigbullui add button collapsible dialog metric-card
+
+# Full page blocks via shadcn-compatible registry JSON
+npx shadcn@latest add https://ui.bigbullapp.com/r/admin-overview.json
+
+# Offline local MCP server (zero backend, instant prop lookup)
+claude mcp add bigbullui -- npx -y bigbullui mcp
+
+# Alternative: all-in-one npm package
 npm install bigbullui
 ```
 
-Add the design tokens to your CSS:
+When using the npm package, import tokens once in global CSS:
 
 ```css
 @import "tailwindcss";
 @import "bigbullui/css";
+/* Optional Windows Forced Colors / High Contrast support: */
+/* @import "bigbullui/high-contrast.css"; */
 ```
 
-Use any component:
+## 2. Component and Block Selection Matrix
 
-```tsx
-import { Button, Dialog, DialogHeader, DialogTitle } from "bigbullui";
+Before hand-rolling complex layouts, check whether a full block or tactile primitive already exists:
 
-export function Example() {
-  return <Button>Admit one</Button>;
-}
-```
+| User Need | Pull This First | Command / Source |
+|---|---|---|
+| Full dashboard, storefront, auth, or settings page | 75 pre-built page blocks | Browse `https://ui.bigbullapp.com/blocks` or `npx shadcn@latest add https://ui.bigbullapp.com/r/<block>.json` |
+| Expandable ticket-styled card with punch notches and stamp | `collapsible` | `npx bigbullui add collapsible` |
+| KPI / telemetry readout with sparkline and trend | `metric-card` | `npx bigbullui add metric-card` |
+| Tactile admission / event / booking surface | `ticket-card`, `seat-map` | `npx bigbullui add ticket-card seat-map` |
+| Rich inputs and pickers | `mention-input`, `transfer-list`, `pin-input`, `combobox`, `keypad` | `npx bigbullui add mention-input transfer-list` |
+| Overlays, drawers, command bars | `dialog`, `sheet`, `drawer`, `command`, `popover` | `npx bigbullui add dialog sheet command` |
+| Icons matching Ticket Stub stroke weight | `bigbullicons` (1,099 icons, <2 KB tree-shaken) | `npm install bigbullicons` or `npx bigbullui add icon-ticket` |
 
-## Install (copy-paste)
+Always read the exact component props from `https://ui.bigbullapp.com/md/<slug>`, `https://ui.bigbullapp.com/llms-full.txt`, or the local MCP tool before writing JSX. Never invent prop names or exports.
 
-No install needed. Copy files from `src/components/ui/` (plus the `cn` helper at `src/components/ui/lib/utils.ts`) into your project, keeping the structure. Copy the token CSS from `bigbullui.css` (`:root`, `.dark`, `@theme inline`, `@keyframes`) into your stylesheet.
+## 3. Ticket Stub Anti-Slop Rules
 
-## Components
+Follow `DESIGN.md` strictly so generated UI feels crafted rather than AI-generated:
 
-Browse https://ui.bigbullapp.com/docs for the component catalog. Read the chosen component's Props and Usage sections before writing code; do not invent exports or props. In a library checkout, `src/lib/registry-site.ts` is the catalog source. These repository paths are not files installed with this skill.
+- **Semantic tokens only:** Use `bg-background`, `bg-card`, `bg-secondary`, `text-foreground`, `text-muted-foreground`, `text-accent-strong`, `border-border`, `ring-ring`. Never hard-code raw hex colors or Tailwind palette classes (`bg-purple-500`, `from-indigo-600`).
+- **No generic AI tropes:** Do not add purple/cyan gradients, excessive glassmorphism (`backdrop-blur` everywhere), pill-shaped cards/inputs everywhere, fake macOS 3-dot window headers, or eyebrow capsule badges above headlines.
+- **No third-party UI deps:** Never import `@radix-ui/*`, `lucide-react`, `framer-motion`, or `class-variance-authority` into `bigbullui` components. Use `bigbullicons` or inline SVGs.
+- **Theme parity:** Toggle dark mode via the `.dark` class on `<html>`. Light is warm cream paper (`#F6F0E0`); dark is night stub (`#16120B`). Both modes must remain legible with WCAG AA contrast.
+- **Typography voice:** Inter Tight for headings (`tracking-[-0.04em]`), JetBrains Mono for uppercase micro labels (`text-[11px] uppercase tracking-[0.15em]`), sentence-case body text, and concise copy without em dashes (`—`).
+- **Accessibility invariants:** Preserve WAI-ARIA roles, explicit `<label htmlFor>` associations, roving tabindex in `Tabs`/`RadioGroup`, focus trap and Escape dismissal in dialogs, visible `:focus-visible` outlines, and `motion-reduce` fallbacks.
 
-## Rules for generated code
+## 4. Implementation Workflow
 
-- Dark mode: toggle the `dark` class on `<html>`; tokens switch automatically.
-- Ticket Stub language: mono uppercase micro labels, dashed borders, squarish radius, stamp-red (`--color-accent-strong`) emphasis.
-- Accessibility is built in: WAI-ARIA roles, roving tabindex in Tabs/RadioGroup, focus trap + Esc in Dialog, `aria-checked`/`aria-expanded` states, `prefers-reduced-motion` respected. Preserve these attributes when customizing.
-- Fully typed props; check the Props table on each docs page.
-
-## Workflow
-
-1. Inspect the application's framework, React version, Tailwind version and existing global CSS. Use the project's existing package manager; do not replace its configuration or upgrade dependencies without approval.
-2. Prefer the npm installation above for package consumers. Use copy-paste only when the user wants to own local component source; retrieve it from the library repository or component documentation, not from this skill directory.
-3. Choose the smallest set of components needed. Check their documented exports and props, then add semantic-token styling that fits the existing page.
-4. If this is a React Server Components application, place event handlers and state in a client component. Do not mark unrelated server modules as client components.
-5. Run the application's type checker and build. Exercise the changed UI in light and dark mode, keyboard focus and reduced-motion mode. Report any verification you cannot perform.
+1. Inspect the target project's React version, Tailwind CSS version (`>=4`), and global CSS setup. Keep the existing package manager and project conventions.
+2. Add the smallest set of blocks or primitives required for the task via `npx bigbullui add` (or `npm install bigbullui` if requested).
+3. In Next.js App Router projects, keep interactive state inside `"use client"` boundaries without marking server layouts or data-fetching pages as client components.
+4. Run the project's type checker and production build. Verify light mode, dark mode, keyboard `Tab` / `Enter` / `Escape` navigation, and `prefers-reduced-motion` behavior before finishing.
 
 ## License
 
-MIT © 2026 bigbullui. Copy the code, own it — no attribution required.
+MIT. Copy the source, own it, no attribution required.

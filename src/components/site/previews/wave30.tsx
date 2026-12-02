@@ -8,8 +8,6 @@ import { HolyGrail } from "@/components/ui/holy-grail";
 import { SplitView } from "@/components/ui/split-view";
 import { StoryRing } from "@/components/ui/story-ring";
 import { PollResults } from "@/components/ui/poll-results";
-import { SeasonalSnow } from "@/components/ui/seasonal-snow";
-import { SeasonalPumpkin } from "@/components/ui/seasonal-pumpkin";
 import { EmptySearch } from "@/components/ui/empty-search";
 import { EmptyOffline } from "@/components/ui/empty-offline";
 import { Error500 } from "@/components/ui/error-500";
@@ -79,12 +77,6 @@ export const wave30Previews: Record<string, React.ComponentType> = {
   },
   "poll-results": function PollResultsPreview() {
     return <PollResults />;
-  },
-  "seasonal-snow": function SeasonalSnowPreview() {
-    return <SeasonalSnow />;
-  },
-  "seasonal-pumpkin": function SeasonalPumpkinPreview() {
-    return <SeasonalPumpkin />;
   },
   "empty-search": function EmptySearchPreview() {
     return <EmptySearch />;

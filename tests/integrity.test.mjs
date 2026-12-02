@@ -323,10 +323,10 @@ describe("bigbullui Component Library Integrity", () => {
 
   it("semantic tokens only: no raw palette or hex in UI components", () => {
     // Exempt by nature: fixed-dark device surfaces (qr-reader, split-flap),
-    // medal metals (medal-display), canvas API fallback (signature-pad),
+    // canvas API fallback (signature-pad),
     // multi-hue data series (donut-chart, confetti-burst), color tools whose
     // subject matter is literal color, theme-toggle renders both themes fixed.
-    const allow = new Set(["qr-reader.tsx", "split-flap.tsx", "medal-display.tsx", "signature-pad.tsx", "donut-chart.tsx", "confetti-burst.tsx", "color-contrast.tsx", "color-palette-picker.tsx", "color-picker.tsx", "theme-preset-picker.tsx", "theme-stamping-machine.tsx", "theme-toggle.tsx", "variant-picker.tsx"]);
+    const allow = new Set(["qr-reader.tsx", "split-flap.tsx", "signature-pad.tsx", "donut-chart.tsx", "confetti-burst.tsx", "color-contrast.tsx", "color-palette-picker.tsx", "color-picker.tsx", "theme-preset-picker.tsx", "theme-stamping-machine.tsx", "theme-toggle.tsx", "variant-picker.tsx"]);
     const palette = /(emerald|amber|sky|rose|green|yellow|blue|purple|pink|indigo|cyan|teal|lime)-\d+|#[0-9a-fA-F]{6}/;
     const violations = [];
     for (const file of uiFiles) {
@@ -516,7 +516,7 @@ describe("bigbullui Component Library Integrity", () => {
   });
 
   it("reduced motion safety: never strip focus rings or hide interactive UI on motion-reduce", () => {
-    const allowHidden = new Set(["seasonal-snow.tsx"]);
+    const allowHidden = new Set();
     const violations = [];
     for (const file of uiFiles) {
       const content = fs.readFileSync(path.join(uiDir, file), "utf8");

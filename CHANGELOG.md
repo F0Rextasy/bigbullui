@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.0.0](https://github.com/F0Rextasy/bigbullui/compare/v1.9.0...v2.0.0) (2026-12-03)
+
+### Breaking Changes
+
+* **Catalog Anti-Slop Pruning:** Removed 10 redundant `*-v2` duplicate components (`combobox-v2`, `countdown-v2`, `dropdown-menu-v2`, `pagination-v2`, `select-v2`, `sidebar-v2`, `stepper-v2`, `stopwatch-v2`, `tabbar-v2`, `skeleton-v2`) and 16 non-production game/seasonal gimmick components (`seasonal-pumpkin`, `seasonal-snow`, `gacha-pull`, `loot-box`, `boss-bar`, `low-hp-pulse`, `mana-bar`, `damage-vignette`, `fireworks`, `neon-sign`, `combo-counter`, `xp-bar`, `quest-list`, `quest-tracker`, `trophy-shelf`, `medal-display`) so every component in the catalog is production-ready.
+
+### Changed
+
+* **CSS & Modern Web Hygiene:** Pruned 36 unreferenced/duplicate `@keyframes` from `bigbullui.css` (merged `slideIn` into `slide-in`), added native `color-scheme: light` / `color-scheme: dark` declarations for UA form controls and scrollbars.
+* **Homepage, HeroShowcase & Agent Docs:** Replaced generic SaaS mockup and eyebrow pill with authentic Ticket Stub originals (`Collapsible`, verified library metrics, interactive controls with explicit `<label htmlFor>` associations), synced live component and block counts across `app/page.tsx` and `app/layout.tsx`, and added one-line agent setup commands (`npx skills add`, `claude mcp add`) on `/docs/agents`.
+* **Agent Skill v2 & README:** Upgraded `SKILL.md` with component/block selection matrix and Ticket Stub anti-slop rules; added measured `esbuild` + gzip footprint table and real Warm Cream / Night Stub hero screenshots to `README.md`.
+
+### Fixed
+
+* **Parallel Test Race Condition:** Made `scripts/generate-icon-components.mjs` skip unchanged writes and rename atomically via temp file, eliminating the parallel `npm test` flake on `bigbullicons TicketIcon`.
+
 ## [1.9.0](https://github.com/F0Rextasy/bigbullui/compare/v1.8.0...v1.9.0) (2026-11-24)
 
 ### Added

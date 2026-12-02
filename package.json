@@ -1,7 +1,7 @@
 {
   "name": "bigbullui",
-  "version": "1.9.0",
-  "description": "Copy-paste Ticket-Stub UI: 660 zero-dependency React 19 components, blocks and CLI for Tailwind CSS v4. MIT licensed.",
+  "version": "2.0.0",
+  "description": "Tactile Ticket-Stub UI: 634 zero-dependency React 19 components, 75 blocks, 1,099 icons, CLI, MCP, and SKILL.md for Tailwind CSS v4. MIT licensed.",
   "license": "MIT",
   "author": "F0Rextasy",
   "homepage": "https://ui.bigbullapp.com",

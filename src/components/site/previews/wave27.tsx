@@ -14,12 +14,10 @@ import { LoremTyper } from "@/components/ui/lorem-typer";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { SwipeActions } from "@/components/ui/swipe-actions";
 import { PullRefresh } from "@/components/ui/pull-refresh";
-import { TabbarV2 } from "@/components/ui/tabbar-v2";
 import { OnboardingPager } from "@/components/ui/onboarding-pager";
 import { ActionSheet } from "@/components/ui/action-sheet";
 import { ShiftPlanner } from "@/components/ui/shift-planner";
 import { BookingCalendar } from "@/components/ui/booking-calendar";
-import { CountdownV2 } from "@/components/ui/countdown-v2";
 import { TimelineGantt } from "@/components/ui/timeline-gantt";
 import { RecurrencePicker } from "@/components/ui/recurrence-picker";
 import { PivotLite } from "@/components/ui/pivot-lite";
@@ -76,9 +74,6 @@ export const wave27Previews: Record<string, React.ComponentType> = {
   "pull-refresh": function PullRefreshPreview() {
     return <div className="w-full max-w-md"><PullRefresh /></div>;
   },
-  "tabbar-v2": function TabbarV2Preview() {
-    return <div className="w-full max-w-md"><TabbarV2 /></div>;
-  },
   "onboarding-pager": function OnboardingPagerPreview() {
     return <div className="w-full max-w-sm"><OnboardingPager /></div>;
   },
@@ -90,9 +85,6 @@ export const wave27Previews: Record<string, React.ComponentType> = {
   },
   "booking-calendar": function BookingCalendarPreview() {
     return <div className="w-full max-w-sm"><BookingCalendar /></div>;
-  },
-  "countdown-v2": function CountdownV2Preview() {
-    return <div className="w-full max-w-md"><CountdownV2 /></div>;
   },
   "timeline-gantt": function TimelineGanttPreview() {
     return <div className="w-full max-w-lg"><TimelineGantt /></div>;
