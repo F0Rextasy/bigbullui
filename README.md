@@ -10,6 +10,8 @@
     <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8.svg" alt="Tailwind CSS v4" /></a>
     <a href="https://github.com/F0Rextasy/bigbullui"><img src="https://img.shields.io/badge/dependencies-0-success.svg" alt="Zero Dependencies" /></a>
     <a href="https://github.com/F0Rextasy/bigbullui/actions/workflows/ci.yml"><img src="https://github.com/F0Rextasy/bigbullui/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://t.me/BigBull_App"><img src="https://img.shields.io/badge/Telegram-Community-26A5E4?logo=telegram&logoColor=white" alt="Telegram Community" /></a>
+    <a href="https://kreosus.com/f0rextasy"><img src="https://img.shields.io/badge/Kreosus-Support-E91E63" alt="Support on Kreosus" /></a>
   </p>
 </div>
 
@@ -129,6 +131,23 @@ Bundled with React externalized, including the local `cn()` and accessibility he
 
 Full catalog: [Component Docs](https://ui.bigbullapp.com/docs) · [Page Blocks](https://ui.bigbullapp.com/blocks) · [Icons](https://ui.bigbullapp.com/icons) · [llms-full.txt](https://ui.bigbullapp.com/llms-full.txt)
 </details>
+
+## Community & Support
+
+- **Documentation & Live Playground:** https://ui.bigbullapp.com
+- **Telegram Community:** https://t.me/BigBull_App
+- **Support on Kreosus:** https://kreosus.com/f0rextasy
+- **npm Package:** https://www.npmjs.com/package/bigbullui
+
+## Star History
+
+<a href="https://star-history.com/#F0Rextasy/bigbullui&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=F0Rextasy/bigbullui&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=F0Rextasy/bigbullui&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=F0Rextasy/bigbullui&type=Date" />
+  </picture>
+</a>
 
 ## License
 
