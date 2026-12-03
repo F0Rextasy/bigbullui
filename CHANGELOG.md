@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.1.0](https://github.com/F0Rextasy/bigbullui/compare/v2.0.1...v2.1.0) (2026-12-03)
+
+### Added
+
+* **Real Visual Showcase Assets:** Added live Playwright-captured `docs/assets/hero-demo.gif` (669 KB, Warm Cream Paper <-> Night Stub theme switching and live interactions across `collapsible`, `tabs`, `switch`, `ticket-card`, `dialog`, and `admin-overview`) and `docs/assets/hero-comparison.png` (331 KB, apples-to-apples side-by-side comparison of a generic purple-gradient AI template vs. real rendered `bigbullui` Ticket Stub `admin-overview`), embedded in `README.md` via absolute raw GitHub URLs.
+* **Ecosystem Discovery Manifests:** Added root `smithery.yaml` (stdio manifest for `npx -y bigbullui mcp`), root `glama.json` (Glama MCP directory manifest), and submission-ready `docs/awesome-design-md/bigbullui.md` for `VoltAgent/awesome-design-md`.
+* **Automated Packaging, Manifest, and Copy Hygiene Tests:** Expanded `tests/cli.test.mjs` to assert `public/props.json` npm tarball inclusion and schema integrity, validate `smithery.yaml`, `glama.json`, `docs/awesome-design-md/bigbullui.md`, and README visual assets, and enforce zero em-dashes across `DESIGN.md`, `README.md`, `SKILL.md`, and `docs/awesome-design-md/bigbullui.md`.
+
+### Changed
+
+* **Agent Skill Hygiene:** Upgraded `SKILL.md` header to v2.1 and removed the literal em-dash character from the typography voice guideline.
+
+### Fixed
+
+* **`HoverCard` Escape Dismissal:** Prevented restored trigger focus on `Escape` from immediately re-opening `HoverCard` via `onFocus` and cleared pending open timers before scheduling new ones.
+
 ## [2.0.1](https://github.com/F0Rextasy/bigbullui/compare/v2.0.0...v2.0.1) (2026-12-03)
 
 ### Fixed

@@ -374,4 +374,72 @@ describe("bigbullui CLI end-to-end", () => {
     assert.ok(!out.includes("🎫"), "banner should not contain emoji");
     assert.ok(!out.includes("—"), "banner should not contain em-dash");
   });
+
+  it("package.json files list ships public/props.json, SKILL.md, and DESIGN.md for npm tarball isolation", () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+    for (const required of ["public/props.json", "public/components.json", "public/blocks.json", "public/icons.json", "SKILL.md", "DESIGN.md"]) {
+      assert.ok(pkg.files.includes(required), `package.json "files" must include ${required}`);
+      assert.ok(fs.existsSync(path.join(rootDir, required)), `${required} must exist on disk`);
+    }
+    const props = JSON.parse(fs.readFileSync(path.join(rootDir, "public", "props.json"), "utf8"));
+    assert.ok(props && typeof props === "object" && Object.keys(props).length >= 600, "public/props.json must contain full component prop index");
+    for (const slug of ["button", "collapsible", "dialog", "ticket-card"]) {
+      assert.ok(Array.isArray(props[slug]) && props[slug].length > 0, `public/props.json must include props for ${slug}`);
+    }
+  });
+
+  it("ecosystem manifests (smithery.yaml, glama.json, awesome-design-md) and README visual assets are valid", () => {
+    const smitheryPath = path.join(rootDir, "smithery.yaml");
+    assert.ok(fs.existsSync(smitheryPath), "smithery.yaml must exist at repo root");
+    const smithery = fs.readFileSync(smitheryPath, "utf8");
+    assert.match(smithery, /startCommand:/, "smithery.yaml must define startCommand");
+    assert.match(smithery, /type:\s*stdio/, "smithery.yaml must use stdio transport");
+    assert.match(smithery, /configSchema:/, "smithery.yaml must define configSchema");
+    assert.match(smithery, /commandFunction:/, "smithery.yaml must define commandFunction");
+    assert.match(smithery, /command:\s*["']npx["']/, "smithery.yaml must invoke npx");
+    assert.match(smithery, /args:\s*\[\s*["']-y["'],\s*["']bigbullui["'],\s*["']mcp["']\s*\]/, "smithery.yaml must pass -y bigbullui mcp");
+
+    const glamaPath = path.join(rootDir, "glama.json");
+    assert.ok(fs.existsSync(glamaPath), "glama.json must exist at repo root");
+    const glama = JSON.parse(fs.readFileSync(glamaPath, "utf8"));
+    assert.equal(glama.$schema, "https://glama.ai/mcp/schemas/server.json");
+    assert.ok(Array.isArray(glama.maintainers) && glama.maintainers.includes("F0Rextasy"), "glama.json must list F0Rextasy maintainer");
+
+    const awesomeMdPath = path.join(rootDir, "docs", "awesome-design-md", "bigbullui.md");
+    assert.ok(fs.existsSync(awesomeMdPath), "docs/awesome-design-md/bigbullui.md must exist");
+    const awesomeMd = fs.readFileSync(awesomeMdPath, "utf8");
+    assert.match(awesomeMd, /#f6f0e0/i, "awesome-design-md must include Warm Cream Paper token");
+    assert.match(awesomeMd, /#16120b/i, "awesome-design-md must include Night Stub token");
+    assert.match(awesomeMd, /Inter Tight/, "awesome-design-md must specify Inter Tight typography");
+    assert.match(awesomeMd, /JetBrains Mono/, "awesome-design-md must specify JetBrains Mono typography");
+    assert.match(awesomeMd, /prefers-reduced-motion/, "awesome-design-md must document reduced-motion contract");
+
+    const gifPath = path.join(rootDir, "docs", "assets", "hero-demo.gif");
+    const cmpPath = path.join(rootDir, "docs", "assets", "hero-comparison.png");
+    assert.ok(fs.existsSync(gifPath), "docs/assets/hero-demo.gif must exist");
+    assert.ok(fs.existsSync(cmpPath), "docs/assets/hero-comparison.png must exist");
+    const gifBuf = fs.readFileSync(gifPath);
+    const cmpBuf = fs.readFileSync(cmpPath);
+    assert.equal(gifBuf.subarray(0, 6).toString("ascii"), "GIF89a", "hero-demo.gif must have valid GIF89a header");
+    assert.ok(gifBuf.length < 3.5 * 1024 * 1024, `hero-demo.gif must be < 3.5 MB, got ${gifBuf.length}`);
+    assert.equal(cmpBuf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "hero-comparison.png must have valid PNG header");
+    assert.ok(cmpBuf.length < 1.5 * 1024 * 1024, `hero-comparison.png must be < 1.5 MB, got ${cmpBuf.length}`);
+
+    const readme = fs.readFileSync(path.join(rootDir, "README.md"), "utf8");
+    assert.ok(
+      readme.includes("https://raw.githubusercontent.com/F0Rextasy/bigbullui/main/docs/assets/hero-demo.gif"),
+      "README.md must embed hero-demo.gif via absolute raw GitHub URL"
+    );
+    assert.ok(
+      readme.includes("https://raw.githubusercontent.com/F0Rextasy/bigbullui/main/docs/assets/hero-comparison.png"),
+      "README.md must embed hero-comparison.png via absolute raw GitHub URL"
+    );
+  });
+
+  it("docs files contain zero em-dashes (DESIGN.md, README.md, SKILL.md, awesome-design-md)", () => {
+    for (const rel of ["DESIGN.md", "README.md", "SKILL.md", "docs/awesome-design-md/bigbullui.md"]) {
+      const text = fs.readFileSync(path.join(rootDir, rel), "utf8");
+      assert.equal(text.includes("\u2014"), false, `${rel} must not contain em-dash (U+2014)`);
+    }
+  });
 });

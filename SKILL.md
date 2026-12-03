@@ -4,7 +4,7 @@ description: Build tactile, accessible React 19 + Tailwind CSS v4 interfaces wit
 license: MIT
 ---
 
-# bigbullui Agent Skill (v2.0)
+# bigbullui Agent Skill (v2.1)
 
 Build React 19 + Tailwind CSS v4 interfaces with `bigbullui`: 634 zero-dependency components, 75 page blocks, and 1,099 custom stroke icons (`bigbullicons`), MIT licensed.
 
@@ -60,7 +60,7 @@ Follow `DESIGN.md` strictly so generated UI feels crafted rather than AI-generat
 - **No generic AI tropes:** Do not add purple/cyan gradients, excessive glassmorphism (`backdrop-blur` everywhere), pill-shaped cards/inputs everywhere, fake macOS 3-dot window headers, or eyebrow capsule badges above headlines.
 - **No third-party UI deps:** Never import `@radix-ui/*`, `lucide-react`, `framer-motion`, or `class-variance-authority` into `bigbullui` components. Use `bigbullicons` or inline SVGs.
 - **Theme parity:** Toggle dark mode via the `.dark` class on `<html>`. Light is warm cream paper (`#F6F0E0`); dark is night stub (`#16120B`). Both modes must remain legible with WCAG AA contrast.
-- **Typography voice:** Inter Tight for headings (`tracking-[-0.04em]`), JetBrains Mono for uppercase micro labels (`text-[11px] uppercase tracking-[0.15em]`), sentence-case body text, and concise copy without em dashes (`—`).
+- **Typography voice:** Inter Tight for headings (`tracking-[-0.04em]`), JetBrains Mono for uppercase micro labels (`text-[11px] uppercase tracking-[0.15em]`), sentence-case body text, and concise copy without em dashes (U+2014).
 - **Accessibility invariants:** Preserve WAI-ARIA roles, explicit `<label htmlFor>` associations, roving tabindex in `Tabs`/`RadioGroup`, focus trap and Escape dismissal in dialogs, visible `:focus-visible` outlines, and `motion-reduce` fallbacks.
 
 ## 4. Implementation Workflow

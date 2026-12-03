@@ -24,11 +24,21 @@
 
 Every second web app shipped today looks like the same purple-gradient Tailwind template backed by 20 Radix and Lucide packages. **bigbullui** takes the opposite path:
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/F0Rextasy/bigbullui/main/docs/assets/hero-comparison.png" alt="Side-by-side comparison: generic purple-gradient AI template vs real bigbullui Ticket Stub admin-overview dashboard" width="100%" />
+</p>
+
 - **Zero 3rd-Party Dependencies:** Verified by automated integrity tests. Every component imports React and tiny in-tree helpers (`cn`, `focus-trap`, `floating`, `slot`) only. No Radix, Lucide, or Framer Motion bloat.
 - **Ticket Stub Visual Identity:** Warm cream paper light mode (`#F6F0E0`), night stub dark mode (`#16120B`), stamp-red accents (`#B53524` / `#E8705A`), dashed perforation borders, and monospace micro labels.
-- **Built for Humans and Coding Agents:** Ships with `SKILL.md`, `DESIGN.md`, `llms-full.txt`, per-component `/md/[slug]` endpoints, shadcn registry JSON, and a zero-backend local MCP server.
+- **Built for Humans and Coding Agents:** Ships with `SKILL.md`, `DESIGN.md` (plus submission-ready [`docs/awesome-design-md/bigbullui.md`](https://github.com/F0Rextasy/bigbullui/blob/main/docs/awesome-design-md/bigbullui.md)), `llms-full.txt`, per-component `/md/[slug]` endpoints, shadcn registry JSON, and a zero-backend local MCP server (`smithery.yaml` and `glama.json` included).
 - **Accessible by Contract:** WAI-ARIA roles, roving tabindex, keyboard Escape stacks, `:focus-visible` outlines, `prefers-reduced-motion` fallbacks, and optional Windows Forced Colors (`bigbullui/high-contrast.css`).
 - **634 Production Components:** Curated in v2.0 by removing 10 deprecated `*-v2` duplicates and 16 non-production game/seasonal gimmicks, plus 75 full page blocks and 1,099 custom icons.
+
+### Interactive Walkthrough (Real Live Docs App)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/F0Rextasy/bigbullui/main/docs/assets/hero-demo.gif" alt="Real bigbullui interactive demo toggling Warm Cream Paper and Night Stub themes across collapsible, tabs, ticket-card, dialog, and admin-overview" width="100%" />
+</p>
 
 ## Quick Start
 

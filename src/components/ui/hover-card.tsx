@@ -61,6 +61,7 @@ export function HoverCard({
 
   const openTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const suppressNextFocusOpenRef = React.useRef(false);
   const triggerRef = React.useRef<HTMLElement | null>(null);
   const contentRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -82,6 +83,9 @@ export function HoverCard({
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
+    }
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
     }
     openTimerRef.current = setTimeout(() => {
       setOpen(true);
@@ -116,9 +120,16 @@ export function HoverCard({
   }, [closeDelay, setOpen]);
 
   const handleFocus = React.useCallback(() => {
+    if (suppressNextFocusOpenRef.current) {
+      suppressNextFocusOpenRef.current = false;
+      return;
+    }
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
+    }
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
     }
     openTimerRef.current = setTimeout(() => {
       setOpen(true);
@@ -154,8 +165,12 @@ export function HoverCard({
     if (!open) return;
     return registerEscapeLayer(() => {
       clearTimers();
+      suppressNextFocusOpenRef.current = true;
       setOpen(false);
       triggerRef.current?.focus();
+      queueMicrotask(() => {
+        suppressNextFocusOpenRef.current = false;
+      });
     });
   }, [open, setOpen, clearTimers]);
 
