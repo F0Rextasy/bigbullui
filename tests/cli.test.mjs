@@ -243,7 +243,10 @@ describe("bigbullui CLI end-to-end", () => {
       assert.equal(scaffoldRes.status, 0, scaffoldRes.stderr);
       assert.doesNotMatch(scaffoldRes.stderr || "", /DEP0190/, "must not emit Node DEP0190 shell deprecation warnings");
       const pkg = JSON.parse(fs.readFileSync(path.join(appParent, "sample-app", "package.json"), "utf8"));
+      const rootPkg = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+      const rootMajor = rootPkg.version.split(".")[0];
       assert.equal(pkg.name, "sample-app");
+      assert.equal(pkg.dependencies.bigbullui, `^${rootMajor}.0.0`, "starter template must target current major version of bigbullui");
       assert.ok(fs.existsSync(path.join(appParent, "sample-app", ".gitignore")));
       assert.ok(fs.existsSync(path.join(appParent, "sample-app", "tsconfig.json")));
       assert.ok(fs.existsSync(path.join(appParent, "sample-app", "next.config.ts")));
@@ -331,5 +334,44 @@ describe("bigbullui CLI end-to-end", () => {
     assert.ok(msgs.get(4)?.result?.contents?.[0]?.text?.includes("button"), "resources/read returns catalog content");
     assert.ok(Array.isArray(msgs.get(5)?.result?.prompts) && msgs.get(5).result.prompts.length >= 1, "prompts/list returns prompts");
     assert.ok(Array.isArray(msgs.get(6)?.result?.messages) && msgs.get(6).result.messages.length >= 1, "prompts/get returns prompt messages");
+  });
+
+  it("mcp get_props works in an isolated npm-like package without src/data/docs-content.json", () => {
+    const pkgDir = fs.mkdtempSync(path.join(os.tmpdir(), "bigbullui-mcp-npm-"));
+    try {
+      fs.mkdirSync(path.join(pkgDir, "bin"), { recursive: true });
+      fs.mkdirSync(path.join(pkgDir, "public"), { recursive: true });
+      fs.copyFileSync(path.join(rootDir, "package.json"), path.join(pkgDir, "package.json"));
+      fs.copyFileSync(path.join(rootDir, "bin", "mcp.js"), path.join(pkgDir, "bin", "mcp.js"));
+      fs.copyFileSync(path.join(rootDir, "public", "props.json"), path.join(pkgDir, "public", "props.json"));
+      assert.equal(fs.existsSync(path.join(pkgDir, "src", "data", "docs-content.json")), false);
+
+      const req = JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name: "get_props", arguments: { name: "button" } },
+      }) + "\n";
+
+      const res = spawnSync("node", [path.join(pkgDir, "bin", "mcp.js")], {
+        cwd: pkgDir,
+        input: req,
+        encoding: "utf8",
+        timeout: 15000,
+      });
+      assert.equal(res.status, 0, res.stderr);
+      const msg = JSON.parse(res.stdout.trim().split("\n")[0]);
+      assert.ok(msg?.result && !msg.result.isError, `get_props failed without docs-content.json: ${res.stdout}`);
+      assert.ok(msg.result.content?.[0]?.text?.includes("variant"), "get_props returns button props from public/props.json");
+    } finally {
+      fs.rmSync(pkgDir, { recursive: true, force: true });
+    }
+  });
+
+  it("help lists mcp command and avoids emoji/em-dash in banner", () => {
+    const out = run("help").replace(/\x1b\[[0-9;]*m/g, "");
+    assert.match(out, /\bmcp\b/, "help output should list the mcp command");
+    assert.ok(!out.includes("🎫"), "banner should not contain emoji");
+    assert.ok(!out.includes("—"), "banner should not contain em-dash");
   });
 });

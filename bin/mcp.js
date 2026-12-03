@@ -173,8 +173,8 @@ async function iconsIndex() {
 
 async function propsIndex() {
   if (!cache.props) {
-    const raw = await loadJson("src/data/docs-content.json", `${SITE}/docs-content.json`).catch(() => null);
-    cache.props = raw && typeof raw === "object" && raw.props ? raw.props : {};
+    const raw = await loadJson("public/props.json", `${SITE}/props.json`).catch(() => null);
+    cache.props = raw && typeof raw === "object" ? (raw.props && !Array.isArray(raw.props) ? raw.props : raw) : {};
   }
   return cache.props;
 }

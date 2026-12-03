@@ -1,10 +1,10 @@
 # bigbullui design system
 
-Ticket Stub identity: interfaces that feel like well-printed admission tickets — warm paper, ink lines, stamp-red marks. Light theme is a cream stub; dark theme is a night stub, not an inverted copy.
+Ticket Stub identity: interfaces that feel like well-printed admission tickets, with warm paper, ink lines, and stamp-red marks. Light theme is a cream stub; dark theme is a night stub, not an inverted copy.
 
 ## Tokens
 
-All tokens live in `bigbullui.css` as CSS variables (`:root` + `.dark`), mapped to Tailwind utilities via `@theme inline`. Components must use ONLY semantic tokens (`bg-primary`, `text-muted-foreground`, `border-border`) — never hard-coded hex in component sources.
+All tokens live in `bigbullui.css` as CSS variables (`:root` + `.dark`), mapped to Tailwind utilities via `@theme inline`. Components must use ONLY semantic tokens (`bg-primary`, `text-muted-foreground`, `border-border`); never hard-coded hex in component sources.
 
 | Role | Light | Dark |
 |---|---|---|
@@ -40,5 +40,5 @@ Class strategy: `.dark` on `<html>`, wired with Tailwind `@custom-variant dark`.
 
 - Do keep every component usable in both themes without prop changes.
 - Do keep copy short, uppercase only for micro labels.
-- Do not add runtime dependencies — React + Tailwind + inline SVG only.
+- Do not add runtime dependencies: React + Tailwind + inline SVG only.
 - Do not use emoji in UI chrome.

@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Components",
-  description: "Browse all 660 zero-dependency React 19 + Tailwind CSS v4 UI components in the bigbullui catalog.",
+  description: `Browse all ${components.length} zero-dependency React 19 + Tailwind CSS v4 UI components in the bigbullui catalog.`,
   path: "/docs",
 });
 

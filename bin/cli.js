@@ -26,7 +26,7 @@ const c = {
   stamp: "\x1b[38;2;188;58;40m",
 };
 
-let PACKAGE_VERSION = "1.9.0";
+let PACKAGE_VERSION = "2.0.1";
 try {
   PACKAGE_VERSION = require("../package.json").version || PACKAGE_VERSION;
 } catch {
@@ -427,7 +427,7 @@ function isAllowedHost(hostname) {
 function printBanner() {
   console.log("");
   console.log(`  ${c.stamp}┌──────────────────────────────────────────────┐${c.reset}`);
-  console.log(`  ${c.stamp}│${c.reset}  ${c.bold}🎫 bigbullui${c.reset} ${c.dim}— Ticket Stub Component CLI${c.reset}  ${c.stamp}│${c.reset}`);
+  console.log(`  ${c.stamp}│${c.reset}  ${c.bold}bigbullui${c.reset} ${c.dim}· Ticket Stub Component CLI${c.reset}       ${c.stamp}│${c.reset}`);
   console.log(`  ${c.stamp}│${c.reset}  ${c.dim}React 19 + Tailwind CSS 4 • Zero-deps${c.reset}       ${c.stamp}│${c.reset}`);
   console.log(`  ${c.stamp}└──────────────────────────────────────────────┘${c.reset}`);
   console.log("");
@@ -447,6 +447,7 @@ function printHelp() {
   console.log(`    ${c.green}list${c.reset} [filter]          List components (or pass --blocks / --icons)`);
   console.log(`    ${c.green}init${c.reset}                   Initialize bigbullui config, utils, and tokens in your project`);
   console.log(`    ${c.green}tokens${c.reset}                 Export bigbullui.css design tokens locally (supports --out)`);
+  console.log(`    ${c.green}mcp${c.reset}                    Start the local stdio MCP server for AI coding agents`);
   console.log(`    ${c.green}help${c.reset}                   Show this help message\n`);
   console.log(`  ${c.bold}OPTIONS${c.reset}`);
   console.log(`    ${c.yellow}-d, --dir${c.reset} <path>       Target directory for components (default: bigbullui.json or auto)`);

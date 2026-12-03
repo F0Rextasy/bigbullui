@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.1](https://github.com/F0Rextasy/bigbullui/compare/v2.0.0...v2.0.1) (2026-12-03)
+
+### Fixed
+
+* **MCP `get_props` in Published npm Tarballs:** Emit a compact `public/props.json` from `scripts/generate-docs-json.mjs`, bundle `public/props.json`, `SKILL.md`, and `DESIGN.md` in `package.json` `"files"`, and update `bin/mcp.js` `propsIndex()` to read `public/props.json` (with `https://ui.bigbullapp.com/props.json` fallback) instead of `src/data/docs-content.json`.
+* **Starter Template (`create-bigbull-app` 1.2.3):** Updated `packages/create-app/template/package.json` dependency from `"bigbullui": "^1.9.0"` to `"bigbullui": "^2.0.0"` and added a test guard keeping starter major versions synchronized with the root package.
+* **CLI & Docs Consistency:** Listed `mcp` in `bin/cli.js` `printHelp()`, updated CLI fallback version to `2.0.1`, removed em-dash and emoji from the CLI banner, removed em-dashes from `DESIGN.md`, synced remaining `660` component counts in `app/docs/page.tsx` and `src/data/showcase.json` to `634`, and updated `tests/ssr-baseline.json` file count to `631`.
+
+### Changed
+
+* **README Accuracy & Cross-Links:** Switched README hero screenshots to absolute GitHub raw URLs for `npmjs.com`, clarified local MCP behavior (bundled catalog and props index with on-demand registry fetch), clarified v2.0 pruning scope, and added cross-links to companion F0Rextasy tools.
+
 ## [2.0.0](https://github.com/F0Rextasy/bigbullui/compare/v1.9.0...v2.0.0) (2026-12-03)
 
 ### Breaking Changes

@@ -2,7 +2,7 @@
   <img src="https://ui.bigbullapp.com/logo.svg" alt="bigbullui logo" width="88" />
   <h1>bigbullui</h1>
   <p><strong>Tactile React 19 + Tailwind CSS v4 components that don't look AI-generated.</strong></p>
-  <p>634 zero-dependency React 19 components, 75 page blocks, and 1,099 custom icons in the Ticket Stub design language. Copy-paste, CLI, shadcn registry, offline MCP server, and <code>SKILL.md</code>. MIT licensed.</p>
+  <p>634 zero-dependency React 19 components, 75 page blocks, and 1,099 custom icons in the Ticket Stub design language. Copy-paste, CLI, shadcn registry, zero-backend local MCP server, and <code>SKILL.md</code>. MIT licensed.</p>
   <p>
     <a href="https://www.npmjs.com/package/bigbullui"><img src="https://badge.fury.io/js/bigbullui.svg" alt="npm version" /></a>
     <a href="https://github.com/F0Rextasy/bigbullui/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
@@ -16,8 +16,8 @@
 </div>
 
 <p align="center">
-  <img src="docs/assets/hero-light.png" alt="bigbullui Warm Cream Paper light theme showcase" width="49%" />
-  <img src="docs/assets/hero-dark.png" alt="bigbullui Night Stub dark theme showcase" width="49%" />
+  <img src="https://raw.githubusercontent.com/F0Rextasy/bigbullui/main/docs/assets/hero-light.png" alt="bigbullui Warm Cream Paper light theme showcase" width="49%" />
+  <img src="https://raw.githubusercontent.com/F0Rextasy/bigbullui/main/docs/assets/hero-dark.png" alt="bigbullui Night Stub dark theme showcase" width="49%" />
 </p>
 
 ## Why bigbullui
@@ -28,7 +28,7 @@ Every second web app shipped today looks like the same purple-gradient Tailwind 
 - **Ticket Stub Visual Identity:** Warm cream paper light mode (`#F6F0E0`), night stub dark mode (`#16120B`), stamp-red accents (`#B53524` / `#E8705A`), dashed perforation borders, and monospace micro labels.
 - **Built for Humans and Coding Agents:** Ships with `SKILL.md`, `DESIGN.md`, `llms-full.txt`, per-component `/md/[slug]` endpoints, shadcn registry JSON, and a zero-backend local MCP server.
 - **Accessible by Contract:** WAI-ARIA roles, roving tabindex, keyboard Escape stacks, `:focus-visible` outlines, `prefers-reduced-motion` fallbacks, and optional Windows Forced Colors (`bigbullui/high-contrast.css`).
-- **634 Production Components:** Curated in v2.0 by stripping redundant `*-v2` duplicates and novelty gimmicks, plus 75 full page blocks and 1,099 custom icons.
+- **634 Production Components:** Curated in v2.0 by removing 10 deprecated `*-v2` duplicates and 16 non-production game/seasonal gimmicks, plus 75 full page blocks and 1,099 custom icons.
 
 ## Quick Start
 
@@ -47,7 +47,7 @@ Install the agent skill file so your assistant picks real components and follows
 npx skills add F0Rextasy/bigbullui
 ```
 
-Or connect the offline local MCP server (zero backend, instant prop lookup):
+Or connect the zero-backend local MCP server (bundled catalog and props index with on-demand registry fetch):
 
 ```bash
 claude mcp add bigbullui -- npx -y bigbullui mcp
@@ -131,6 +131,16 @@ Bundled with React externalized, including the local `cn()` and accessibility he
 
 Full catalog: [Component Docs](https://ui.bigbullapp.com/docs) · [Page Blocks](https://ui.bigbullapp.com/blocks) · [Icons](https://ui.bigbullapp.com/icons) · [llms-full.txt](https://ui.bigbullapp.com/llms-full.txt)
 </details>
+
+## More lightweight tools by F0Rextasy
+
+| Tool | Purpose |
+|---|---|
+| [`mcpdiet`](https://github.com/F0Rextasy/mcpdiet) | Audit and compress MCP server tool schemas into slim on-demand skills to cut context token bloat |
+| [`hudpill`](https://github.com/F0Rextasy/hudpill) | Ultra-light floating status HUD and TUI for monitoring background AI coding agents |
+| [`slopgate`](https://github.com/F0Rextasy/slopgate) | Zero-LLM deterministic tree-sitter diff gate that catches AI code slop and leaked secrets before commit |
+| [`shellveil`](https://github.com/F0Rextasy/shellveil) | Secret-masking wrapper and guardrails for AI coding agents running shell commands |
+| [`readmeclip`](https://github.com/F0Rextasy/readmeclip) | Lightweight terminal and window demo recorder built for crisp README GIFs |
 
 ## Community & Support
 

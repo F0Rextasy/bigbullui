@@ -915,6 +915,7 @@ describe(
     await hoverBtn.hover();
     await page.getByText("Seat Details: Row A").waitFor({ state: "visible" });
     await page.keyboard.press("Escape");
+    await page.getByText("Seat Details: Row A").waitFor({ state: "detached", timeout: 2000 });
     assert.equal(await page.getByText("Seat Details: Row A").count(), 0);
 
     // 3. ContextMenu right-click + item click

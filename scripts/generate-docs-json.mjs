@@ -15,6 +15,7 @@ const checkOnly = process.argv.includes("--check");
 
 const src = path.join(root, "src", "lib", "docs-content.ts");
 const out = path.join(root, "src", "data", "docs-content.json");
+const propsOut = path.join(root, "public", "props.json");
 const wavesOut = path.join(root, "src", "data", "preview-waves.json");
 const uiDir = path.join(root, "src", "components", "ui");
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bigbullui-docs-"));
@@ -179,6 +180,7 @@ for (const slug of slugs) {
 }
 
 const nextDocsJson = JSON.stringify({ usage: docsContent.usage, props: mergedProps });
+const nextPropsJson = JSON.stringify(mergedProps);
 
 const previewsDir = path.join(root, "src", "components", "site", "previews");
 const previewWaves = {};
@@ -199,8 +201,9 @@ const nextWavesJson = JSON.stringify(previewWaves);
 if (checkOnly) {
   const diskDocs = fs.existsSync(out) ? fs.readFileSync(out, "utf8") : "";
   const diskWaves = fs.existsSync(wavesOut) ? fs.readFileSync(wavesOut, "utf8") : "";
-  if (diskDocs !== nextDocsJson || diskWaves !== nextWavesJson) {
-    console.error("generate-docs-json --check: STALE src/data/docs-content.json or preview-waves.json — run npm run prebuild");
+  const diskProps = fs.existsSync(propsOut) ? fs.readFileSync(propsOut, "utf8") : "";
+  if (diskDocs !== nextDocsJson || diskWaves !== nextWavesJson || diskProps !== nextPropsJson) {
+    console.error("generate-docs-json --check: STALE src/data/docs-content.json, public/props.json, or preview-waves.json — run npm run prebuild");
     process.exit(1);
   }
   console.log(
@@ -208,6 +211,7 @@ if (checkOnly) {
   );
 } else {
   fs.writeFileSync(out, nextDocsJson);
+  fs.writeFileSync(propsOut, nextPropsJson);
   fs.writeFileSync(wavesOut, nextWavesJson);
   console.log(
     `generate-docs-json: ${Object.keys(docsContent.usage).length} usage + ${Object.keys(mergedProps).length} props (${astExtractedCount} AST-synced) + ${Object.keys(previewWaves).length} preview waves`
